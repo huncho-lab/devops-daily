@@ -1,0 +1,34 @@
+# SKELETON: move to .github/workflows/k8s-kind.yml (repo root) and replace every TODO with your own YAML.
+# This file is intentionally NOT valid YAML yet; it only describes what each part must do.
+#
+# TODO name: a short workflow name
+#
+# TODO on:
+#   - push to branches task/** , but only when files under skills/k8s-kind/** or this workflow file change (paths filter)
+#   - workflow_dispatch
+#
+# TODO permissions: contents: read (top level)
+#
+# TODO concurrency: group on workflow + ref, cancel-in-progress: true   (optional but good habit)
+#
+# jobs:
+#   TODO job "incident" (C1):
+#     - runs-on: an EXACT runner label (e.g. ubuntu-24.04), not ubuntu-latest
+#     - timeout-minutes: 15 or less
+#     - steps:
+#       - checkout (pinned to a full 40-char commit SHA + "# vX.Y.Z" comment)
+#       - create a Kind cluster (helm/kind-action pinned by SHA, or install the kind CLI per kind's quick start)
+#       - kubectl apply -f skills/k8s-kind/broken/   (or manifests/ once you start fixing; see C2)
+#       - wait for the rollout, but do not let a timeout skip the next step
+#       - diagnostics step with `if: always()` that prints, for namespace statuspage:
+#           pods (-o wide), describe of the pods, events sorted by time, endpoints / endpointslices
+#
+#   TODO (C2) apply skills/k8s-kind/manifests/ instead of broken/, then:
+#     - kubectl rollout status deployment/whoami -n statuspage --timeout=120s
+#     - run skills/k8s-kind/scripts/smoke-test.sh devops-daily-status
+#     - shellcheck the smoke test (shellcheck is preinstalled on GitHub's Ubuntu runners; check the runner image docs)
+#
+#   TODO (C3) before applying: validate manifests/ (kubeconform -strict, or kubectl apply --dry-run=server)
+#   TODO (C3) config-change drill: change the name in the ConfigMap to a new value, prove the running pods
+#             still show the OLD name, then roll the Deployment and prove the smoke test passes with the NEW name
+#   TODO (C3) write a short Markdown summary (rollout time, smoke test result) to $GITHUB_STEP_SUMMARY

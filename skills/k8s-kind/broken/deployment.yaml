@@ -1,0 +1,37 @@
+# INCIDENT SCENARIO FILE: do not edit anything in broken/.
+# This is what was deployed on Friday evening. The status page has been down since.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: whoami
+  namespace: statuspage
+  labels:
+    app: whoami
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: whoami
+  template:
+    metadata:
+      labels:
+        app: whoami
+    spec:
+      containers:
+        - name: whoami
+          image: traefik/whomai:v1.10.1
+          ports:
+            - name: http
+              containerPort: 80
+          env:
+            - name: WHOAMI_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: whoami-config
+                  key: WHOAMI_NAME
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5

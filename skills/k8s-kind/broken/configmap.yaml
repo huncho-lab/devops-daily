@@ -1,0 +1,10 @@
+# INCIDENT SCENARIO FILE: do not edit anything in broken/.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: whoami-config
+  namespace: statuspage
+  labels:
+    app: whoami
+data:
+  whoami_name: "devops-daily-status"

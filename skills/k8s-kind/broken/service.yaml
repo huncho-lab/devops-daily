@@ -1,0 +1,16 @@
+# INCIDENT SCENARIO FILE: do not edit anything in broken/.
+apiVersion: v1
+kind: Service
+metadata:
+  name: whoami
+  namespace: statuspage
+  labels:
+    app: whoami
+spec:
+  type: ClusterIP
+  selector:
+    app: whoami-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
