@@ -1,0 +1,23 @@
+# SKELETON: move to .github/workflows/observability.yml (repo root) and replace every TODO with your own YAML.
+# This file is intentionally NOT valid YAML yet; it only describes what each part must do (criterion 13).
+#
+# TODO name
+# TODO on: push to task/** with paths filter (skills/observability/** and this workflow file) + workflow_dispatch
+# TODO permissions: contents: read
+# TODO concurrency: workflow + ref, cancel-in-progress (good habit)
+#
+# jobs:
+#   TODO job "report" (exact runner label, timeout-minutes <= 10), working-directory skills/observability:
+#     - checkout (pinned to a 40-char SHA + "# vX.Y.Z" comment)
+#     - setup-python (pinned) OR use the runner's preinstalled python3 (check the runner image docs)
+#     - python3 -m unittest discover -s tests -v
+#     - run: python3 scripts/log_report.py fixtures/access.log --slo 99.5 --json
+#         exit 1 is EXPECTED here (SLO breached): capture it without failing the job
+#     - write a Markdown table to $GITHUB_STEP_SUMMARY: parsed, error rate, p95, p99, incident window, budget consumed
+#
+#   TODO job "rules" (exact runner label, timeout-minutes <= 10):
+#     - checkout (pinned)
+#     - install a PINNED promtool: release tarball + sha256 check against sha256sums.txt,
+#       or docker run prom/prometheus:<tag>@sha256:<digest> --entrypoint promtool ...
+#     - promtool check rules skills/observability/rules/alerts.yml
+#     - promtool test rules skills/observability/rules/alerts.test.yml

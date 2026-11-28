@@ -1,0 +1,15 @@
+# SKELETON: move to skills/observability/rules/alerts.test.yml and replace every TODO with your own YAML.
+# Run with:  promtool test rules rules/alerts.test.yml      (criterion 12: 6+ test cases, all passing)
+#
+# TODO rule_files: [alerts.yml]           (path is relative to this test file)
+# TODO evaluation_interval: 1m
+#
+# TODO tests:
+#   TODO HighErrorRate fires: input_series for http_requests_total with code="200" and code="503",
+#        5xx share above 5% for longer than 5m; alert_rule_test at an eval_time after "for" with exact exp_labels
+#   TODO HighErrorRate does NOT fire: share below 5%, OR checked at an eval_time before "for" has elapsed (exp_alerts: [])
+#   TODO HighLatencyP95 fires / does not fire: several _bucket series (different le, including le="+Inf")
+#   TODO TargetDown fires / does not fire: up series that goes to 0 (e.g. '1 1 1 0 0 0 0 0')
+#   TODO promql_expr_test: value of job:http_requests:error_ratio_rate5m at some eval_time
+#
+# Expanding notation reminder: '0+60x20' = 0, 60, 120, ... (21 samples, one per interval)

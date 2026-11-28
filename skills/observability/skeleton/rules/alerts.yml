@@ -1,0 +1,18 @@
+# SKELETON: move to skills/observability/rules/alerts.yml and replace every TODO with your own YAML.
+# This file is intentionally NOT valid rule YAML yet; it only describes what it must contain (criterion 11).
+# Check locally or in CI with:  promtool check rules rules/alerts.yml
+#
+# Metrics your rules use (as a typical HTTP exporter exposes them):
+#   http_requests_total{job, code}                      counter
+#   http_request_duration_seconds_bucket{job, le}       histogram buckets (seconds)
+#   up{job}                                             1 = scrape ok, 0 = target down
+#
+# TODO groups:
+#   TODO one group (e.g. name: statuspage-slo), optional interval
+#     TODO recording rule  job:http_requests:error_ratio_rate5m
+#          = 5xx request rate / all request rate over 5m, summed by job
+#     TODO alert HighErrorRate   : the recording rule > 0.05 for 5m        labels severity: page
+#     TODO alert HighLatencyP95  : histogram_quantile(0.95, ... by (job, le) over 5m) > 0.5 for 10m   severity: ticket
+#     TODO alert TargetDown      : up == 0 for 2m                         severity: page
+#     TODO every alert: annotations summary, description (use {{ $labels.job }}), runbook_url
+#          (point runbook_url at the runbook section of skills/observability/README.md on GitHub)
