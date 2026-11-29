@@ -1,0 +1,30 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /deployments",
+  "rawPath": "/deployments",
+  "rawQueryString": "",
+  "headers": {
+    "content-type": "application/json",
+    "host": "abc123.execute-api.eu-central-1.amazonaws.com",
+    "user-agent": "curl/8.5.0"
+  },
+  "requestContext": {
+    "accountId": "123456789012",
+    "apiId": "abc123",
+    "domainName": "abc123.execute-api.eu-central-1.amazonaws.com",
+    "http": {
+      "method": "POST",
+      "path": "/deployments",
+      "protocol": "HTTP/1.1",
+      "sourceIp": "198.51.100.7",
+      "userAgent": "curl/8.5.0"
+    },
+    "requestId": "Qx1abcDEFgHIJkl=",
+    "routeKey": "POST /deployments",
+    "stage": "$default",
+    "time": "29/Nov/2026:09:30:00 +0000",
+    "timeEpoch": 1795944600000
+  },
+  "isBase64Encoded": false,
+  "body": "{\"service\": \"checkout\", \"version\": \"1.7.4\", \"env\": \"prod\", \"status\": \"success\", \"deployed_at\": \"2026-11-29T09:30:00Z\"}"
+}

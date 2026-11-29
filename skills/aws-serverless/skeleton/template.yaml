@@ -1,0 +1,29 @@
+# SKELETON: move to skills/aws-serverless/template.yaml and replace every TODO with your own YAML (criterion 10).
+# This file is intentionally NOT a valid template yet; it only describes what each part must do.
+#
+# TODO AWSTemplateFormatVersion + Transform: AWS::Serverless-2016-10-31 + Description
+#
+# TODO Globals -> Function:
+#        Runtime python3.12, Architectures [arm64], Timeout <= 10, MemorySize <= 256,
+#        Environment.Variables.TABLE_NAME: !Ref <your table>
+#
+# Resources:
+#   TODO DeploymentsTable (AWS::DynamoDB::Table)
+#        BillingMode PAY_PER_REQUEST; AttributeDefinitions + KeySchema: service (HASH, S), sk (RANGE, S)
+#        PointInTimeRecoverySpecification enabled; DeletionPolicy + UpdateReplacePolicy: Retain
+#
+#   TODO DeploymentsApi (AWS::Serverless::HttpApi)
+#
+#   TODO CreateDeploymentFunction (AWS::Serverless::Function)
+#        CodeUri src/deployments/, Handler app.create_handler
+#        Policies: ONLY DynamoDBWritePolicy for the table
+#        Events: HttpApi POST /deployments (ApiId: !Ref DeploymentsApi)
+#
+#   TODO ListDeploymentsFunction: Handler app.list_handler, ONLY DynamoDBReadPolicy, HttpApi GET /services/{service}/deployments
+#
+#   TODO GetStatsFunction: Handler app.stats_handler, ONLY DynamoDBReadPolicy, HttpApi GET /services/{service}/stats
+#
+#   TODO one AWS::Logs::LogGroup per function: LogGroupName !Sub /aws/lambda/${<Function>}, RetentionInDays 14
+#
+# Outputs:
+#   TODO ApiUrl: !Sub https://${DeploymentsApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/

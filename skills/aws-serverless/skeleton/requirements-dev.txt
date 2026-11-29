@@ -1,0 +1,7 @@
+# SKELETON: move to skills/aws-serverless/requirements-dev.txt and replace the TODO lines (criterion 1).
+# Exact pins only (name==version). Read the versions from `pip freeze` after installing them today.
+# TODO pytest==
+# TODO pytest-cov==
+# TODO boto3==
+# TODO moto[dynamodb]==
+# TODO cfn-lint==   (optional here; you can also install it only in CI)

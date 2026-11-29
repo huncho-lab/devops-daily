@@ -1,0 +1,20 @@
+# SKELETON: move to .github/workflows/aws-serverless.yml (repo root) and replace every TODO with your own YAML.
+# This file is intentionally NOT valid YAML yet; it only describes what each part must do (criteria 11-12).
+#
+# TODO name
+# TODO on: push to task/** with paths filter (skills/aws-serverless/** and this workflow file) + workflow_dispatch
+# TODO permissions: contents: read
+# TODO concurrency: workflow + ref, cancel-in-progress (good habit)
+#
+# jobs:
+#   TODO job "test-and-build" (exact runner label, timeout-minutes <= 10), working-directory skills/aws-serverless:
+#     - checkout (pinned to a 40-char SHA + "# vX.Y.Z" comment)
+#     - setup-python 3.12 (pinned), cache: pip, cache-dependency-path: skills/aws-serverless/requirements-dev.txt
+#     - pip install -r requirements-dev.txt (+ cfn-lint if it isn't in there)
+#     - pytest with --cov=src --cov-fail-under=85 (keep the numbers for the summary, e.g. --junitxml / --cov-report)
+#     - cfn-lint template.yaml
+#     - aws-actions/setup-sam (pinned), then: sam validate --lint --region eu-central-1 and sam build
+#     - Markdown table to $GITHUB_STEP_SUMMARY: tests passed, coverage %, checkout window total / CFR / time to restore
+#       (a short python3 -c that imports your logic module and reads fixtures/deployments.json is enough)
+#
+#   NO AWS credentials, secrets or configure-aws-credentials step in this workflow (deploying is a stretch goal).
