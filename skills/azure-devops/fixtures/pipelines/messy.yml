@@ -1,0 +1,64 @@
+# FIXTURE (don't edit). A pipeline that breaks every rule at least once.
+# Criterion 3 lists exactly what check_pipeline.py must report for it.
+trigger: none
+
+parameters:
+  - name: environmentName
+    type: string
+    default: staging
+  - name: skipTests
+    default: false
+
+variables:
+  apiToken: 'ghp_not_a_real_token_123'
+  dbPassword: $(DB_PASSWORD)
+  buildConfiguration: Release
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Build
+    jobs:
+      - job: Test
+        steps:
+          - task: UsePythonVersion
+            inputs:
+              versionSpec: '3.12'
+          - script: python -m pytest
+          - task: PublishTestResults@latest
+            inputs:
+              testResultsFiles: '**/junit.xml'
+
+      - job: WindowsTest
+        pool:
+          vmImage: windows-latest
+        steps:
+          - task: UsePythonVersion@0
+          - script: python -m pytest
+
+  - stage: Package
+    dependsOn: Bild
+    variables:
+      - name: SIGNING_KEY
+        value: 'hunter2'
+      - name: artifactName
+        value: wheel
+      - group: release-secrets
+    jobs:
+      - job: Wheel
+        steps:
+          - script: python -m build
+
+  - stage: Deploy
+    dependsOn:
+      - Package
+      - Tests
+    jobs:
+      - deployment: DeployWeb
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: DownloadPipelineArtifact@2
+                - script: echo "deploying"

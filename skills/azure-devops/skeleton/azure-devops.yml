@@ -1,0 +1,10 @@
+# Move to: .github/workflows/azure-devops.yml (repo root). You write every line.
+# This GitHub Actions workflow is the offline "CI for your Azure pipeline". Spec: criterion 11.
+#
+# TODO: name, on (push task/** + paths filter, workflow_dispatch), permissions, concurrency (optional)
+# TODO: one job: exact runner label, timeout-minutes <= 10
+# TODO: steps (every uses: pinned to a 40-char SHA + "# vX.Y.Z" comment):
+#   checkout -> setup-python (pip cache + cache-dependency-path) -> install both requirements files
+#   -> app tests -> checker tests -> check-jsonschema on your 4 YAML files -> check_pipeline.py on them (exit 0)
+#   -> check_pipeline.py --json on fixtures/pipelines/messy.yml must exit exactly 1 (and not fail the job)
+#   -> python -m build --wheel, assert the file name -> Markdown table in $GITHUB_STEP_SUMMARY

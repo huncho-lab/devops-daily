@@ -1,0 +1,20 @@
+# FIXTURE (don't edit). A steps template; one parameter has no type.
+parameters:
+  - name: pythonVersion
+    type: string
+    default: '3.12'
+  - name: requirementsFile
+    default: requirements-dev.txt
+  - name: runLint
+    type: boolean
+    default: false
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: ${{ parameters.pythonVersion }}
+  - script: python -m pip install -r ${{ parameters.requirementsFile }}
+    displayName: Install dependencies
+  - ${{ if eq(parameters.runLint, true) }}:
+      - script: python -m pyflakes .
+        displayName: Lint

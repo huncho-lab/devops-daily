@@ -1,0 +1,6 @@
+# Move to: skills/azure-devops/templates/job-test.yml  (a JOBS template)
+# TODO: parameters (typed): pythonVersion
+# TODO: one job named Test_py<version without the dot>, e.g. Test_py312 (hint: replace() in a template expression)
+# TODO: steps: the steps template above, pytest with --junitxml and coverage XML,
+#       PublishTestResults@2 (runs even when tests fail, run title includes the Python version),
+#       PublishCodeCoverageResults@2

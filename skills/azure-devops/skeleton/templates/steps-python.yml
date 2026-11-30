@@ -1,0 +1,4 @@
+# Move to: skills/azure-devops/templates/steps-python.yml  (a STEPS template)
+# TODO: parameters (every one typed): pythonVersion (string), requirementsFile (string)
+# TODO: steps: UsePythonVersion@0 -> Cache@2 for pip (key with Agent.OS, the Python version
+#       and the requirements file) -> pip install -r <requirementsFile>

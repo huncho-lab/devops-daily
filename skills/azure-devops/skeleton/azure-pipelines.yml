@@ -1,0 +1,10 @@
+# Move to: skills/azure-devops/azure-pipelines.yml. You write every line.
+# Spec: criteria 7, 9 and 10 in days/2026-11-30/TASK.md.
+
+# TODO: trigger (branches main + task/*, paths skills/azure-devops/*), pr: none
+# TODO: parameters: pythonVersions (type: object, default ['3.11', '3.12'])
+# TODO: pool (pinned vmImage), variables (appDir, PIP_CACHE_DIR)
+# TODO: stages: Build -> Package -> DeployStaging -> DeployProd
+#   Build:  one test job per Python version: "- ${{ each v in parameters.pythonVersions }}:" + templates/job-test.yml
+#   Package: build the wheel once, assert its file name, PublishPipelineArtifact@1 (artifact "wheel")
+#   DeployStaging / DeployProd: templates/stage-deploy.yml with different parameters

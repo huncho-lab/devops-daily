@@ -1,0 +1,3 @@
+# Move to: skills/azure-devops/tools/requirements.txt
+# TODO: pin PyYAML with == (the version pip gives you today; read it with `pip freeze`)
+# TODO: pin check-jsonschema with == (used to validate against the official Azure Pipelines schema)

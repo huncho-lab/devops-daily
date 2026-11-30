@@ -1,0 +1,6 @@
+# Move to: skills/azure-devops/templates/stage-deploy.yml  (a STAGES template)
+# TODO: parameters (typed): envName, dependsOn, condition
+# TODO: one stage Deploy<EnvName> with a deployment job "Deploy", environment semverkit-<envName>,
+#       strategy runOnce: download the "wheel" artifact, install it into a fresh venv, smoke test:
+#       `semverkit --version` prints exactly "semverkit 0.3.1" and `semverkit bump 1.4.2 minor` prints "1.5.0";
+#       any mismatch fails the step (non-zero exit)

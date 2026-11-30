@@ -1,0 +1,48 @@
+# FIXTURE (don't edit). A pipeline that follows every rule: check_pipeline.py
+# must report 0 violations for it.
+trigger:
+  branches:
+    include: [main]
+
+parameters:
+  - name: runSmoke
+    displayName: Run the smoke test
+    type: boolean
+    default: true
+
+variables:
+  pythonVersion: '3.12'
+  artifactName: wheel
+  dbPassword: $(DB_PASSWORD_FROM_LIBRARY)
+
+pool:
+  vmImage: ubuntu-24.04
+
+stages:
+  - stage: Build
+    jobs:
+      - job: Test
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: $(pythonVersion)
+          - script: python -m pip install -r requirements-dev.txt && python -m pytest
+            displayName: Run tests
+          - task: PublishTestResults@2
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFiles: '**/junit.xml'
+
+  - stage: Deploy
+    dependsOn: Build
+    jobs:
+      - deployment: DeployWeb
+        environment: demo-staging
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    artifact: $(artifactName)
+                - script: echo "deploying"

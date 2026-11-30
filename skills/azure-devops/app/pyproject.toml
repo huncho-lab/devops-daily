@@ -1,0 +1,21 @@
+# GIVEN CODE (the workload your pipeline builds). Don't edit it: today you
+# write the pipeline, not the app. Criterion 14 checks it is unchanged.
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semverkit"
+version = "0.3.1"
+description = "Tiny semantic-version helper used as the workload for the Azure Pipelines exercise"
+requires-python = ">=3.10"
+
+[project.scripts]
+semverkit = "semverkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
