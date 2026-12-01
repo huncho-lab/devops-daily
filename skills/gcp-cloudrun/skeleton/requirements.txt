@@ -1,0 +1,2 @@
+# Move to: skills/gcp-cloudrun/requirements.txt (runtime deps only, the image installs this file).
+# TODO: pin with == : flask, gunicorn, google-cloud-firestore

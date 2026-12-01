@@ -1,0 +1,18 @@
+# Move to: .github/workflows/gcp-cloudrun.yml (repo root). You write every line. Spec: criteria 9, 11, 13.
+#
+# TODO: name, on (push task/** + paths filter: skills/gcp-cloudrun/** and this file; workflow_dispatch),
+#       permissions: contents: read, concurrency (optional)
+# TODO: every uses: pinned to a 40-char SHA + "# vX.Y.Z" comment; every job: exact runner label, timeout-minutes <= 10
+#
+# TODO job "test" (C2):      setup-python 3.12 (pip cache, cache-dependency-path) -> install requirements-dev.txt
+#                            -> pytest -m "not emulator" --cov=src --cov-fail-under=85
+# TODO job "emulator" (C2):  setup-python -> google-github-actions/setup-gcloud with install_components: cloud-firestore-emulator
+#                            -> start the emulator in the background on 127.0.0.1:8085, wait for the port
+#                            -> FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 GOOGLE_CLOUD_PROJECT=demo-flagsvc pytest -m emulator
+#                            (no credentials, no auth step: the emulator needs none)
+# TODO job "container" (C3): docker build -> size <= 300 MB -> user is not root -> run with -e PORT=9090 -p 9090:9090
+#                            -> scripts/smoke.sh http://127.0.0.1:9090 -> docker logs on failure
+# TODO job "terraform" (C3): setup-terraform (pinned version) -> fmt -check -recursive -> init -backend=false -> validate
+#                            -> setup-tflint (pinned version) -> tflint --init -> tflint
+# TODO: a Markdown table in $GITHUB_STEP_SUMMARY (tests passed, coverage %, emulator tests passed, image size MB,
+#       smoke result, terraform validate / tflint result)

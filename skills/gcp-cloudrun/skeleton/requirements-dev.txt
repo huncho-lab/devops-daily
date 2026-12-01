@@ -1,0 +1,2 @@
+# Move to: skills/gcp-cloudrun/requirements-dev.txt
+# TODO: first line "-r requirements.txt", then pin with == : pytest, pytest-cov

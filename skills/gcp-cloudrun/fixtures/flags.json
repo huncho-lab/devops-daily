@@ -1,0 +1,50 @@
+[
+  {
+    "key": "new-checkout",
+    "enabled": true,
+    "rollout": 25,
+    "allow": [
+      "u-007",
+      "u-042"
+    ],
+    "deny": [
+      "u-013"
+    ],
+    "description": "New checkout flow"
+  },
+  {
+    "key": "dark-mode",
+    "enabled": true,
+    "rollout": 100
+  },
+  {
+    "key": "beta-search",
+    "enabled": true,
+    "rollout": 30,
+    "countries": [
+      "HU",
+      "KE"
+    ]
+  },
+  {
+    "key": "payments-v2",
+    "enabled": false,
+    "rollout": 100,
+    "allow": [
+      "u-001"
+    ]
+  },
+  {
+    "key": "canary-api",
+    "enabled": true,
+    "rollout": 0,
+    "allow": [
+      "u-001",
+      "u-002",
+      "u-003"
+    ],
+    "deny": [
+      "u-100"
+    ]
+  }
+]

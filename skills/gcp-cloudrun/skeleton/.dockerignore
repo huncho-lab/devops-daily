@@ -1,0 +1,3 @@
+# Move to: skills/gcp-cloudrun/.dockerignore
+# TODO: keep the build context small: tests/, terraform/, .venv/, __pycache__/, *.pyc, .pytest_cache/,
+#       .coverage, fixtures/, *.md, scripts/
