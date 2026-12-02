@@ -1,0 +1,33 @@
+# SKELETON: move to .github/workflows/incident-compose.yml (repo root) and write it yourself.
+# Docs: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
+#
+# TODO name: incident-compose
+# TODO on: push to branches task/** with a paths filter (skills/incident-compose/** and this workflow file),
+#          plus workflow_dispatch
+# TODO top-level permissions: contents: read
+# TODO defaults.run.working-directory: skills/incident-compose
+#
+# TODO job `lint` (or steps at the top of each job): shellcheck scripts/*.sh
+#      (shellcheck is preinstalled on ubuntu-24.04 runners)
+#
+# TODO job `broken`  (runs-on: an exact label like ubuntu-24.04, never -latest; timeout-minutes <= 10)
+#   - checkout (pinned to a full 40-char commit SHA, with a "# vX.Y.Z" comment)
+#   - docker compose -f broken/compose.yaml up -d --wait   → this is EXPECTED to fail; record the exit
+#     code without failing the job (hint: `|| rc=$?`, then echo it to $GITHUB_OUTPUT)
+#   - scripts/triage.sh broken/compose.yaml evidence-broken
+#   - assert scripts/smoke.sh http://127.0.0.1:8080 exits EXACTLY 1 (it must catch the incident;
+#     exit 0 or 2 fails this step)
+#   - upload-artifact (pinned SHA) named evidence-broken, if: always()
+#   - docker compose -f broken/compose.yaml down -v, if: always()
+#
+# TODO job `fixed` (same runner label and timeout rules)
+#   - docker compose -f compose/compose.yaml config -q   (validates the file before anything runs)
+#   - docker compose -f compose/compose.yaml up -d --wait   (must succeed; measure seconds until healthy)
+#   - scripts/smoke.sh http://127.0.0.1:8080   (must exit 0)
+#   - C3 persistence drill: read visits N, `down` WITHOUT -v, `up -d --wait`, read visits again: must be N+1
+#   - scripts/triage.sh compose/compose.yaml evidence-fixed, then upload-artifact evidence-fixed, if: always()
+#   - a Markdown table in $GITHUB_STEP_SUMMARY: broken up exit code, broken smoke exit code,
+#     fixed seconds-to-healthy, smoke passed x/5, drill visits before → after
+#   - docker compose -f compose/compose.yaml down -v, if: always()
+#
+# No secrets, no registry logins, no ubuntu-latest.
