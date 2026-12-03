@@ -1,0 +1,35 @@
+# SKELETON: move to .github/workflows/build-image.yml (repo root) and write it yourself.
+# This is a REUSABLE workflow: release.yml calls it. It never runs on its own.
+# Docs: https://docs.github.com/en/actions/sharing-automations/reusing-workflows
+#       https://docs.docker.com/build/ci/github-actions/
+#
+# TODO name: build-image
+# TODO on: workflow_call with
+#        inputs:  image-name (string, required), push (boolean, default false),
+#                 platforms (string, default "linux/amd64"), app-version (string, default "dev")
+#        outputs: digest (the pushed digest, empty when not pushed), tags (newline-separated list)
+#                 → map them from a JOB output, which maps from a STEP output
+# TODO permissions: contents: read at the top. The job needs packages: write ONLY to push;
+#      remember a called workflow can't get MORE permissions than the caller's job grants.
+#
+# TODO job build (exact runner label, timeout-minutes <= 15), steps in this order:
+#   1. checkout (all uses: pinned to a full 40-char SHA with a "# vX.Y.Z" comment, everywhere)
+#   2. docker/metadata-action → images: inputs.image-name; tags:
+#        type=sha (prefix sha-), type=ref,event=branch, type=semver,pattern={{version}},
+#        type=semver,pattern={{major}}.{{minor}}; also produces OCI labels you can pass on
+#   3. docker/setup-qemu-action (only needed when platforms has more than one entry: use if:)
+#   4. docker/setup-buildx-action
+#   5. docker/build-push-action, FIRST build: platform linux/amd64 only, load: true, push: false,
+#        tags: release-demo:ci (plus the metadata tags), labels from metadata,
+#        build-args APP_VERSION + GIT_SHA (github.sha),
+#        cache-from / cache-to type=gha (mode=max, a scope name of your choice)
+#   6. run scripts/container-test.sh release-demo:ci <app-version> <github.sha>  → must pass
+#   7. Trivy scan of release-demo:ci (aquasecurity/trivy-action pinned, OR the trivy binary at a pinned
+#        version): severity CRITICAL,HIGH, ignore-unfixed, exit code 1 on findings, table output
+#   8. ONLY if inputs.push: docker/login-action to ghcr.io with github.actor + secrets.GITHUB_TOKEN
+#   9. ONLY if inputs.push: docker/build-push-action again with push: true and platforms: inputs.platforms,
+#        same build args, labels and cache → layers come from cache, so this is fast and identical code
+#  10. write a Markdown table to $GITHUB_STEP_SUMMARY: image, tags, digest (or "not pushed"),
+#        image size MB (docker image inspect), build seconds, trivy result
+#
+# No PATs, no secrets other than GITHUB_TOKEN, no ubuntu-latest.

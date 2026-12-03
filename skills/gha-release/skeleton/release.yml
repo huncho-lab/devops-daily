@@ -1,0 +1,29 @@
+# SKELETON: move to .github/workflows/release.yml (repo root) and write it yourself.
+# This is the CALLER: it decides WHEN to build and WHETHER to push; build-image.yml decides HOW.
+# Docs: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
+#       https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry
+#
+# TODO name: release
+# TODO on:
+#        push: branches task/** with a paths filter (skills/gha-release/** + both workflow files)
+#        push: tags v*            (note: paths filters are NOT evaluated for tag pushes; read why)
+#        workflow_dispatch with a boolean input `publish` (default false)
+# TODO top-level permissions: contents: read
+# TODO concurrency: group per workflow + ref; cancel-in-progress true for branches but NOT for tags
+#      (hint: an expression on cancel-in-progress)
+#
+# TODO job test (exact runner label, timeout <= 10): python unit tests in skills/gha-release/app,
+#      shellcheck scripts/*.sh, actionlint on .github/workflows/release.yml + build-image.yml
+#
+# TODO job image: needs test; uses: ./.github/workflows/build-image.yml
+#      with: image-name ghcr.io/huncho-lab/release-demo
+#            push: true only for a v* tag, or workflow_dispatch with publish == true
+#            platforms: "linux/amd64,linux/arm64" for v* tags, "linux/amd64" otherwise
+#            app-version: the tag without the leading v for tags, else "0.0.0-<short sha>"
+#      permissions on THIS job: contents: read, packages: write
+#
+# TODO job verify (C3): needs image; only when an image was pushed; on a FRESH runner:
+#      log in to ghcr.io, docker pull ghcr.io/huncho-lab/release-demo@<needs.image.outputs.digest>,
+#      run scripts/container-test.sh against that digest on amd64, and for tag runs also arm64 (QEMU + --platform),
+#      and `docker buildx imagetools inspect` the digest into $GITHUB_STEP_SUMMARY
+#      (it must list linux/amd64 AND linux/arm64 for a v* tag)

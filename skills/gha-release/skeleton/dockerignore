@@ -1,0 +1,6 @@
+# SKELETON: move to skills/gha-release/.dockerignore (note the leading dot) and write it yourself.
+# Docs: https://docs.docker.com/build/concepts/context/#dockerignore-files
+#
+# TODO exclude everything the image does not need: .git, skeleton/, scripts/, README.md,
+#      __pycache__/, *.pyc, app/test_server.py, any local .venv/
+# Check: the build log's "transferring context" size should be a few kB.
