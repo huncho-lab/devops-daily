@@ -1,0 +1,26 @@
+# SKELETON: move to skills/linux-deploy/systemd/statusd.service and write it yourself.
+# Docs: https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html
+#       https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
+#       https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
+#       https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html
+#
+# [Unit]
+# TODO Description=, Documentation= (link to your README), After=network-online.target + Wants=
+# TODO crash-loop protection: StartLimitIntervalSec= and StartLimitBurst= (they live in [Unit])
+#
+# [Service]
+# TODO Type=exec (or simple); User=statusd, Group=statusd
+# TODO WorkingDirectory=/opt/statusd/current   (systemd resolves the symlink at start: think about
+#      what that means for a restart after the link is switched)
+# TODO EnvironmentFile=/etc/statusd/statusd.env
+# TODO ExecStart= with an ABSOLUTE interpreter path (/usr/bin/python3) and /opt/statusd/current/app.py
+# TODO Restart=on-failure, RestartSec=2, TimeoutStopSec= (SIGTERM is handled by the app)
+# TODO C3 hardening (criterion 10) — each line needs a reason in your README's hardening table:
+#      NoNewPrivileges, ProtectSystem=strict + ReadWritePaths=/opt/statusd/shared, ProtectHome,
+#      PrivateTmp, PrivateDevices, ProtectKernelTunables, ProtectKernelModules, ProtectKernelLogs,
+#      ProtectControlGroups, RestrictAddressFamilies, CapabilityBoundingSet= (empty), SystemCallFilter=,
+#      plus resource limits MemoryMax= and TasksMax=
+#      Measure with: systemd-analyze security statusd.service   (target: exposure ≤ 3.0)
+#
+# [Install]
+# TODO WantedBy=multi-user.target

@@ -1,0 +1,27 @@
+# SKELETON: move to .github/workflows/linux-deploy.yml (repo root) and write it yourself.
+# The GitHub-hosted Ubuntu runner IS your server today: it boots with systemd, you have passwordless sudo,
+# and nginx is available. Docs: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
+#   https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners/about-github-hosted-runners
+#   https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions
+#
+# TODO name + triggers: push to task/** with a paths filter (skills/linux-deploy/** and this file), workflow_dispatch
+# TODO top-level permissions: contents: read
+# TODO concurrency: one run per ref, cancel-in-progress
+# TODO job "server": exact runner label (ubuntu-24.04, never -latest), timeout-minutes ≤ 15,
+#      defaults.run.working-directory: skills/linux-deploy
+# TODO steps (each uses: pinned to a 40-char SHA with a "# vX.Y.Z" comment):
+#   C1   checkout · the 6 given unit tests (python3 -m unittest, in app/) · shellcheck scripts/*.sh
+#        · sudo scripts/install.sh twice (assert the 2nd prints "install: 0 changes")
+#        · systemd-analyze verify on the installed unit · sudo nginx -t
+#        · first deploy 1.0.0 (deploy.sh from C2 on; before that, any manual steps are fine)
+#        · prove the listen addresses: `sudo ss -ltnp` shows 127.0.0.1:8081 (not 0.0.0.0) and *:8080
+#   C2   drills, asserting EXACT exit codes (an expected failure must not fail the job — capture $?):
+#        1.0.0 (app/) OK → hits N → 1.1.0 (app/) OK → hits still N → 1.2.0 (drills/crash) exit 1, still 1.1.0
+#        → 1.3.0 (drills/unhealthy) exit 1, still 1.1.0 → rollback.sh → 1.0.0 → deploy 1.1.0 again
+#        · smoke.sh 5/5 after every successful deploy and rollback · release dir count ≤ 5
+#   C3   systemd-analyze security statusd.service (print the exposure number)
+#        · crash drill: kill -9 the MainPID, wait for a NEW pid (≤ 10 s), print NRestarts and the seconds
+#        · downtime probe during a 1.0.0 → 1.1.0 deploy: background curl loop on /healthz every 0.1 s,
+#          count non-200 out of total
+#        · if: always() → journalctl -u statusd (last 50), deploy.log, nginx access log tail
+#        · summary table in $GITHUB_STEP_SUMMARY (see criterion 13 for the rows)
