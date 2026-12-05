@@ -1,0 +1,20 @@
+# MOVE TO: .github/workflows/slo-console.yml (repo root)
+# Criteria 12 and 13.
+#
+# TODO: name, on: push to task/** with paths (skills/slo-console/** and this file) + workflow_dispatch.
+# TODO: permissions: contents: read; concurrency: group per workflow + ref, cancel-in-progress: true.
+# TODO: defaults.run.working-directory: skills/slo-console/app (or set it per step).
+#
+# TODO job unit (runs-on: ubuntu-24.04, timeout-minutes <= 15):
+#   - checkout + setup-node 22 (npm cache, cache-dependency-path: skills/slo-console/app/package-lock.json),
+#     every uses: pinned to a 40-char SHA with a # vX.Y.Z comment
+#   - python3 -m unittest discover -s api -v   (from skills/slo-console)
+#   - npm ci, npm run lint, npm test, npm run build
+#   - bundle budget: sum of gzip -c sizes of dist/assets/*.js, print KB, fail if > 200 KB
+#   - write the unit part of the summary table to $GITHUB_STEP_SUMMARY
+#
+# TODO job e2e (needs: unit, same runner rules):
+#   - checkout, setup-node, npm ci, npx playwright install --with-deps chromium, npm run build
+#   - npx playwright test (CI=true makes webServer start fresh servers)
+#   - summary: e2e passed/total and the number of 503s survived (grep your console.log line)
+#   - if: always(): upload-artifact playwright-report/ (pinned SHA)

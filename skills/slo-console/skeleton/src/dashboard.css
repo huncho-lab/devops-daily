@@ -1,0 +1,8 @@
+/* MOVE TO: skills/slo-console/app/src/dashboard.css (import it in main.jsx or App.jsx) */
+/* Criteria 7 and 11(e). */
+
+/* TODO: CSS custom properties for colours (ok / at-risk / breached / text / surface) on :root. */
+/* TODO: mobile first: KPI tiles in ONE column by default; 2 columns from 600px; 5 (or 3+2) from 900px (CSS grid). */
+/* TODO: charts in a container with a fixed height (Chart.js needs one when maintainAspectRatio is false). */
+/* TODO: nothing wider than the viewport at 375px: the table scrolls inside its own wrapper (overflow-x: auto). */
+/* TODO: visible :focus-visible outlines on buttons and the select. */

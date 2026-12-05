@@ -1,0 +1,20 @@
+[
+  {
+    "id": "checkout",
+    "name": "Checkout",
+    "slo_target": 99.5,
+    "latency_slo_ms": 300
+  },
+  {
+    "id": "catalog",
+    "name": "Catalog",
+    "slo_target": 99.0,
+    "latency_slo_ms": 400
+  },
+  {
+    "id": "search",
+    "name": "Search",
+    "slo_target": 99.9,
+    "latency_slo_ms": 250
+  }
+]
