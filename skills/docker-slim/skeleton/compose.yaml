@@ -1,0 +1,13 @@
+# MOVE TO: skills/docker-slim/compose.yaml        (criteria 7, 8, 9)
+# TODO: one service `notesd`:
+#   - image notesd:slim, with a build section (context ./app, dockerfile ../Dockerfile,
+#     args APP_VERSION and GIT_SHA taken from environment variables with defaults)
+#   - ports: only 127.0.0.1:8080 -> 8080
+#   - read_only root filesystem; cap_drop ALL; security_opt no-new-privileges:true; user 65532:65532
+#   - named volume notes-data mounted at /data (the only writable path)
+#   - a compose `secrets:` entry api_token from file ./secrets/api_token.txt, mounted so the app
+#     finds it at /run/secrets/api_token (the app's default API_TOKEN_FILE). No token in `environment:`
+#   - healthcheck with the binary's -healthcheck flag (interval/timeout/retries/start_period)
+#   - memory + CPU limits, pids limit, json-file logging with max-size/max-file, restart unless-stopped
+# TODO: top-level `volumes:` and `secrets:` sections.
+# Check: docker compose -f skills/docker-slim/compose.yaml config -q

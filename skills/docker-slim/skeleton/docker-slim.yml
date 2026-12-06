@@ -1,0 +1,19 @@
+# MOVE TO: .github/workflows/docker-slim.yml (repo root)   (criteria 1, 2, 4, 8-13)
+# TODO name, and on: push to task/** with a paths filter (skills/docker-slim/** + this file) + workflow_dispatch
+# TODO permissions: contents: read      concurrency: one group per workflow + ref, cancel-in-progress
+# TODO every job: runs-on ubuntu-24.04, timeout-minutes <= 15; every uses: pinned to a 40-char SHA + "# vX.Y.Z" comment
+#
+# TODO job test:     checkout, setup-go (go-version-file), gofmt -l (must print nothing), go vet, go test -v (8 pass),
+#                    shellcheck scripts/*.sh
+# TODO job naive:    build naive/Dockerfile (given), print size + layers, run image-report.sh and assert exit EXACTLY 1,
+#                    show the leaked token line from docker history; export size_mb/layers as job outputs
+# TODO job slim:     needs test; setup-buildx; build-push-action with load: true, tags notesd:slim,
+#                    build-args APP_VERSION=1.0.0 + GIT_SHA=<7-char sha>, cache-from/to type=gha (mode=max);
+#                    measure build seconds; image-report.sh exit 0; size <= 20 MB enforced
+# TODO compose part: generate secrets/api_token.txt (openssl rand -hex 16, ::add-mask::), compose config -q,
+#                    up -d --wait, smoke.sh 7/7, secret prefix == first 8 hex of sha256 of the token file,
+#                    token string absent from compose logs, docker inspect and docker history,
+#                    persistence drill (2 notes -> down -> up --wait -> still there; down -v -> 0)
+# TODO reproducible: two --no-cache builds with the same args, docker create + docker cp /notesd, sha256 equal
+# TODO if: always(): compose ps, compose logs, docker inspect .State.Health, compose down -v
+# TODO $GITHUB_STEP_SUMMARY table (criterion 13)

@@ -1,0 +1,5 @@
+# MOVE TO: skills/docker-slim/Dockerfile.dockerignore   (criterion 3)
+# A <Dockerfile-name>.dockerignore next to the Dockerfile overrides the context's .dockerignore
+# (BuildKit; see docs.docker.com/build/concepts/context/#dockerignore-files).
+# TODO: allowlist style: ignore everything with `*`, then re-include only what the build needs
+#       (go.mod, go.sum if present, *.go, static/), then exclude *_test.go again.

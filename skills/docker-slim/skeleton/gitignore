@@ -1,0 +1,2 @@
+# MOVE TO: skills/docker-slim/.gitignore          (criterion 14)
+# TODO: the secrets/ folder (the token file is generated, never committed), and any local build output
