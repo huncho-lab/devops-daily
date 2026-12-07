@@ -1,0 +1,18 @@
+# MOVE TO: .github/workflows/k8s-rollout.yml  (criteria 1, 5-13)
+# TODO: name; on: push to task/** with a paths filter (skills/k8s-rollout/** and this file) + workflow_dispatch
+# TODO: permissions: contents: read; concurrency per workflow + ref
+# TODO: job "static" (ubuntu-24.04, timeout-minutes <= 10): unit tests in app/, shellcheck scripts/*.sh,
+#       render both overlays (kubectl kustomize or a pinned kustomize) and validate them with a pinned kubeconform -strict -summary
+#       and print the rendered prod Deployment
+# TODO: job "kind" (needs static, ubuntu-24.04, timeout-minutes <= 20):
+#   build quotes:1.0.0, quotes:1.1.0 and quotes:1.2.0 (FAIL_READINESS=true) from app/, create the cluster from kind-config.yaml
+#   with a pinned kind version, kind load all 3 images
+#   dev: deploy.sh dev 1.0.0, smoke.sh quotes-dev 1.0.0 1
+#   prod: deploy.sh prod 1.0.0, smoke 3 replicas spread over both workers (print pods -o wide)
+#   zero-downtime: probe.sh in the background WHILE deploy.sh prod 1.1.0 runs; wait for both; smoke 1.1.0 3
+#   bad release: deploy.sh prod 1.2.0 must exit exactly 1 (assert it), then smoke 1.1.0 3 still passes
+#   config change: render prod twice (as committed, and with GREETING changed in a temp copy), print both ConfigMap names, assert they differ
+#   rollout history printed
+#   if: always() diagnostics: get all -o wide in both namespaces, events sorted by time, describe deploy, logs of 1 pod
+#   $GITHUB_STEP_SUMMARY table (see criterion 13)
+# TODO: every uses: pinned to a full 40-char commit SHA with a "# vX.Y.Z" comment

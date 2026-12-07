@@ -1,0 +1,4 @@
+# MOVE TO: skills/k8s-rollout/kind-config.yaml  (criterion 1)
+# TODO: kind: Cluster, apiVersion kind.x-k8s.io/v1alpha4
+# TODO: 1 control-plane + 2 worker nodes (so topology spread and the PDB mean something)
+# TODO: pin the node image (image: kindest/node:vX.Y.Z@sha256:...) to the one listed in the release notes of the kind version you pin

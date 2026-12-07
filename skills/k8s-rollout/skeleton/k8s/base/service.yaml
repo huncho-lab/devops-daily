@@ -1,0 +1,2 @@
+# MOVE TO: skills/k8s-rollout/k8s/base/service.yaml  (criterion 2)
+# TODO: v1 Service "quotes", type ClusterIP, port 80 -> targetPort http

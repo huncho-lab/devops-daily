@@ -1,0 +1,7 @@
+# MOVE TO: skills/k8s-rollout/k8s/base/kustomization.yaml  (criteria 2, 3)
+# TODO: apiVersion kustomize.config.k8s.io/v1beta1, kind Kustomization
+# TODO: resources: deployment.yaml, service.yaml  (no Namespace object here: each overlay sets its own namespace)
+# TODO: labels: app.kubernetes.io/name: quotes (applied to selectors too, so pick the right "labels" option)
+# TODO: configMapGenerator named quotes-config with literals APP_ENV=base, GREETING=hello, STARTUP_DELAY_SECONDS=3
+#       Keep the default hash suffix ON (criterion 9 depends on it). Do NOT set disableNameSuffixHash.
+# TODO: images: name quotes, newTag 1.0.0

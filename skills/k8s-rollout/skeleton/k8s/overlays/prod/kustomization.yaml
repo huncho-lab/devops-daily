@@ -1,0 +1,9 @@
+# MOVE TO: skills/k8s-rollout/k8s/overlays/prod/kustomization.yaml  (criteria 3, 4)
+# TODO: resources: ../../base, namespace.yaml (Namespace quotes-prod), pdb.yaml, hpa.yaml (you add them here)
+# TODO: namespace: quotes-prod
+# TODO: replicas: quotes -> 3
+# TODO: configMapGenerator behavior: merge -> APP_ENV=prod, GREETING=jo napot from prod
+# TODO: a patch (patches: with a file or inline) giving prod bigger requests/limits and a
+#       topologySpreadConstraints entry (maxSkew 1, topologyKey kubernetes.io/hostname, whenUnsatisfiable ScheduleAnyway)
+# TODO: pdb.yaml: policy/v1 PodDisruptionBudget minAvailable 2, selecting the quotes pods
+# TODO: hpa.yaml: autoscaling/v2 HorizontalPodAutoscaler, min 3, max 6, cpu averageUtilization 70

@@ -1,0 +1,10 @@
+# MOVE TO: skills/k8s-rollout/k8s/base/deployment.yaml  (criteria 2, 3, 10, 11)
+# TODO: apps/v1 Deployment "quotes", replicas 1, container "quotes", image "quotes" (the tag comes from kustomize images:)
+# TODO: imagePullPolicy IfNotPresent (Kind has the image loaded locally; there is no registry)
+# TODO: containerPort 8080 named http; envFrom the ConfigMap quotes-config (kustomize rewrites the name to the hashed one)
+# TODO: readinessProbe on /readyz and livenessProbe on /healthz (port name http); think about periodSeconds/failureThreshold
+# TODO: resources requests AND limits (cpu + memory)
+# TODO: securityContext: pod runAsNonRoot, container runAsUser 10001, allowPrivilegeEscalation false,
+#       readOnlyRootFilesystem true, capabilities drop ALL, seccompProfile RuntimeDefault
+# TODO (C3): strategy RollingUpdate maxUnavailable 0 / maxSurge 1, progressDeadlineSeconds, revisionHistoryLimit,
+#       minReadySeconds, terminationGracePeriodSeconds, lifecycle.preStop (native sleep action or exec sleep)

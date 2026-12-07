@@ -1,0 +1,5 @@
+# MOVE TO: skills/k8s-rollout/k8s/overlays/dev/kustomization.yaml  (criterion 3)
+# TODO: resources: ../../base and a namespace.yaml (Namespace quotes-dev) you add in this folder
+# TODO: namespace: quotes-dev
+# TODO: configMapGenerator behavior: merge -> APP_ENV=dev, GREETING=servus from dev
+# TODO: replicas stays 1
