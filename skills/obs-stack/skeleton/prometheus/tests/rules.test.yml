@@ -1,0 +1,7 @@
+# MOVE TO: skills/obs-stack/prometheus/tests/rules.test.yml  (criterion 5)
+# TODO: rule_files pointing at ../rules/*.yml; evaluation_interval 15s
+# TODO: test 1 (recording rules): the input series from the brief at interval 15s -> promql_expr_test at 5m
+#       for service:http_requests:rate1m (1.1) and service:http_errors:ratio_rate1m (1/11); /healthz excluded
+# TODO: per alert (except Watchdog): one alert_rule_test where it fires with exact exp_labels + exp_annotations,
+#       and one where it must NOT fire (below threshold, or before `for` has elapsed)
+# TODO: Watchdog fires at any eval_time

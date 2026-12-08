@@ -1,0 +1,5 @@
+# MOVE TO: skills/obs-stack/prometheus/rules/recording.yml  (criterion 4)
+# TODO: one group, 3 rules, names exactly (level:metric:operations convention):
+#   service:http_requests:rate1m                       requests/s on /api/* routes only, by service
+#   service:http_errors:ratio_rate1m                   5xx share (0-1) of those requests, by service
+#   service:http_request_duration_seconds:p95_1m       p95 latency of /api/* from the histogram, by service

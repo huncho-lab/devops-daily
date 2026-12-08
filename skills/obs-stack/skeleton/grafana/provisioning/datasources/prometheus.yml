@@ -1,0 +1,2 @@
+# MOVE TO: skills/obs-stack/grafana/provisioning/datasources/prometheus.yml  (criterion 7)
+# TODO: apiVersion 1; one datasource: type prometheus, uid prometheus, url http://prometheus:9090, isDefault, editable false

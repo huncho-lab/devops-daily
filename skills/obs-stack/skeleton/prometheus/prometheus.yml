@@ -1,0 +1,5 @@
+# MOVE TO: skills/obs-stack/prometheus/prometheus.yml  (criterion 4)
+# TODO: global scrape_interval 5s, evaluation_interval 5s, external_labels env: ci
+# TODO: rule_files: the recording and alerting rule files
+# TODO: alerting -> the alertmanager service
+# TODO: 4 scrape jobs: prometheus, orders (target label service="orders"), alertmanager, grafana

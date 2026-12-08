@@ -1,0 +1,47 @@
+# HELP app_info Build information.
+# TYPE app_info gauge
+app_info{version="1.0.0"} 1
+# HELP chaos_error_ratio Configured chaos error ratio (0-1).
+# TYPE chaos_error_ratio gauge
+chaos_error_ratio 0.25
+# HELP chaos_latency_seconds Configured chaos latency in seconds.
+# TYPE chaos_latency_seconds gauge
+chaos_latency_seconds 0.8
+# HELP http_request_duration_seconds HTTP request latency in seconds.
+# TYPE http_request_duration_seconds histogram
+http_request_duration_seconds_bucket{method="GET",route="/api/orders",le="0.05"} 1
+http_request_duration_seconds_bucket{method="GET",route="/api/orders",le="0.1"} 1
+http_request_duration_seconds_bucket{method="GET",route="/api/orders",le="0.25"} 2
+http_request_duration_seconds_bucket{method="GET",route="/api/orders",le="0.5"} 2
+http_request_duration_seconds_bucket{method="GET",route="/api/orders",le="1"} 2
+http_request_duration_seconds_bucket{method="GET",route="/api/orders",le="2.5"} 2
+http_request_duration_seconds_bucket{method="GET",route="/api/orders",le="+Inf"} 3
+http_request_duration_seconds_sum{method="GET",route="/api/orders"} 3.23
+http_request_duration_seconds_count{method="GET",route="/api/orders"} 3
+http_request_duration_seconds_bucket{method="GET",route="/healthz",le="0.05"} 1
+http_request_duration_seconds_bucket{method="GET",route="/healthz",le="0.1"} 1
+http_request_duration_seconds_bucket{method="GET",route="/healthz",le="0.25"} 1
+http_request_duration_seconds_bucket{method="GET",route="/healthz",le="0.5"} 1
+http_request_duration_seconds_bucket{method="GET",route="/healthz",le="1"} 1
+http_request_duration_seconds_bucket{method="GET",route="/healthz",le="2.5"} 1
+http_request_duration_seconds_bucket{method="GET",route="/healthz",le="+Inf"} 1
+http_request_duration_seconds_sum{method="GET",route="/healthz"} 0.001
+http_request_duration_seconds_count{method="GET",route="/healthz"} 1
+http_request_duration_seconds_bucket{method="POST",route="/api/orders",le="0.05"} 0
+http_request_duration_seconds_bucket{method="POST",route="/api/orders",le="0.1"} 0
+http_request_duration_seconds_bucket{method="POST",route="/api/orders",le="0.25"} 0
+http_request_duration_seconds_bucket{method="POST",route="/api/orders",le="0.5"} 0
+http_request_duration_seconds_bucket{method="POST",route="/api/orders",le="1"} 1
+http_request_duration_seconds_bucket{method="POST",route="/api/orders",le="2.5"} 1
+http_request_duration_seconds_bucket{method="POST",route="/api/orders",le="+Inf"} 1
+http_request_duration_seconds_sum{method="POST",route="/api/orders"} 0.7
+http_request_duration_seconds_count{method="POST",route="/api/orders"} 1
+# HELP http_requests_total HTTP requests by method, route and status code.
+# TYPE http_requests_total counter
+http_requests_total{method="GET",route="/api/orders",status="200"} 2
+http_requests_total{method="GET",route="/api/orders",status="500"} 1
+http_requests_total{method="GET",route="/healthz",status="200"} 1
+http_requests_total{method="POST",route="/api/orders",status="201"} 1
+# HELP orders_created_total Orders created.
+# TYPE orders_created_total counter
+orders_created_total 1

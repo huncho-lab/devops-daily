@@ -1,0 +1,2 @@
+# MOVE TO: skills/obs-stack/grafana/provisioning/dashboards/dashboards.yml  (criterion 7)
+# TODO: apiVersion 1; one file provider loading JSON dashboards from the folder you mount (e.g. /var/lib/grafana/dashboards)

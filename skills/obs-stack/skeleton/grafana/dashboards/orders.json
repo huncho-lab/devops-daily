@@ -1,0 +1,4 @@
+{
+  "__MOVE_TO__": "skills/obs-stack/grafana/dashboards/orders.json (criterion 7)",
+  "__TODO__": "Replace this whole file with your dashboard JSON: uid orders-red, title 'Orders RED', 6+ panels (request rate, error ratio with a 5% threshold, p95 latency with a 0.5 s threshold, requests by status, orders created per minute, firing alerts from ALERTS), every panel and target using datasource {type: prometheus, uid: prometheus}. Build it in the Grafana UI if you like, then export it (Share > Export) and remove the instance-specific id."
+}

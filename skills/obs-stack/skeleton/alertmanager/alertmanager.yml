@@ -1,0 +1,5 @@
+# MOVE TO: skills/obs-stack/alertmanager/alertmanager.yml  (criterion 6)
+# TODO: route: group_by [alertname, service], group_wait 5s, group_interval 10s, repeat_interval 4h, default receiver ticket
+# TODO: child routes with `matchers:` (not the deprecated match:): Watchdog -> watchdog, severity page -> page, severity ticket -> ticket
+# TODO: 3 receivers (page, ticket, watchdog), each a webhook to http://alertsink:9095/hook/<its own name>, send_resolved true
+# TODO: inhibit_rules: OrdersTargetDown mutes severity="ticket" alerts with the same service

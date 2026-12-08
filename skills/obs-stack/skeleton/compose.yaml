@@ -1,0 +1,12 @@
+# MOVE TO: skills/obs-stack/compose.yaml  (criterion 7)
+# TODO: 5 services, every image pinned to an exact version tag (no latest, no floating major):
+#   orders       build ./app (arg APP_VERSION), CHAOS_ENABLED=true, 127.0.0.1:8080:8080
+#   alertsink    build ./alertsink, 127.0.0.1:9095:9095
+#   prometheus   prom/prometheus:v3.<x>.<y>, config + rules mounted read-only, named volume for /prometheus,
+#                --config.file, --storage.tsdb.path, --web.enable-lifecycle, 127.0.0.1:9090:9090
+#   alertmanager prom/alertmanager:v0.<x>.<y>, config read-only, 127.0.0.1:9093:9093
+#   grafana      grafana/grafana:<x>.<y>.<z>, provisioning + dashboards read-only, named volume for /var/lib/grafana,
+#                admin password ONLY from ${GF_ADMIN_PASSWORD} (.env, gitignored), anonymous access off, 127.0.0.1:3000:3000
+# TODO: healthcheck on all 5 (check which tool each image actually ships: wget? python3?), depends_on with
+#       condition: service_healthy where order matters (prometheus after orders + alertmanager; grafana after prometheus)
+# TODO: memory limit on every service; json-file logging with max-size + max-file

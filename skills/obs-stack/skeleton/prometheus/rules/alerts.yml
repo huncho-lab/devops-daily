@@ -1,0 +1,3 @@
+# MOVE TO: skills/obs-stack/prometheus/rules/alerts.yml  (criterion 5)
+# TODO: the 4 alerts in the brief's alert table (expr built on the recording rules, for, labels, annotations)
+# TODO: annotations: summary, description (with the value, humanized), runbook_url (a link to your README section)
