@@ -1,0 +1,22 @@
+# MOVE TO: .github/workflows/aws-events.yml  (repo root!)  (criteria 13 + the summary)
+# TODO: name: aws-events
+# TODO: on: push to branches task/** with paths skills/aws-events/** and this workflow file; workflow_dispatch
+# TODO: permissions: contents: read ; concurrency: group per workflow + ref, cancel-in-progress true
+# TODO: defaults.run.working-directory: skills/aws-events
+#
+# TODO: job "python" (runs-on: ubuntu-24.04, timeout-minutes <= 10):
+#   - actions/checkout + actions/setup-python (3.12, pip cache on skills/aws-events/requirements-dev.txt),
+#     every `uses:` pinned to a full 40-char commit SHA with a "# vX.Y.Z" comment
+#   - pip install -r requirements-dev.txt
+#   - pytest with coverage on src + tools, --cov-fail-under=85, -s or -rA so your drill lines show in the log
+#   - write the Python rows of the summary table to $GITHUB_STEP_SUMMARY
+#
+# TODO: job "terraform" (runs-on: ubuntu-24.04, timeout-minutes <= 10), working-directory infra:
+#   - hashicorp/setup-terraform with an EXACT terraform_version (and terraform_wrapper: false)
+#   - terraform fmt -check -recursive ; terraform init -backend=false ; terraform validate ; terraform test
+#   - tflint: pinned setup-tflint action + pinned tflint version, tflint --init, tflint (0 issues)
+#   - trivy config: pinned aquasecurity/trivy-action (scan-type config, severity HIGH,CRITICAL, exit-code 1)
+#   - write the Terraform rows of the summary table
+#
+# TODO: NO aws credentials anywhere: no secrets, no configure-aws-credentials, no AWS_* except the fake ones
+#       your conftest sets inside the tests

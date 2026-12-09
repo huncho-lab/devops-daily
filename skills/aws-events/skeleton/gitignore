@@ -1,0 +1,3 @@
+# MOVE TO: skills/aws-events/.gitignore  (criterion 14)
+# TODO: ignore .venv/, __pycache__/, .coverage, .pytest_cache/, infra/.terraform/, infra/.terraform-build/,
+#       *.tfstate, *.tfstate.*, *.zip   (but NOT .terraform.lock.hcl)

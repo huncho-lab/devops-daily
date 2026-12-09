@@ -1,0 +1,164 @@
+{
+  "Records": [
+    {
+      "messageId": "0b6c1e2a-0000-4000-8000-000000000001",
+      "receiptHandle": "AQEB-fixture-receipt-01",
+      "body": "{\"event_id\":\"evt-e8536777\",\"machine_id\":\"MF-7720\",\"kind\":\"hours\",\"ts\":\"2026-12-08T20:57:00Z\",\"value\":2.8}",
+      "attributes": {
+        "ApproximateReceiveCount": "1",
+        "SentTimestamp": "1796800001000",
+        "SenderId": "AIDAFIXTURESENDER",
+        "ApproximateFirstReceiveTimestamp": "1796800001500"
+      },
+      "messageAttributes": {},
+      "md5OfBody": "86f91ad36bda6bd65d346ba845c8a7dc",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:eu-central-1:123456789012:fleet-ingest",
+      "awsRegion": "eu-central-1"
+    },
+    {
+      "messageId": "0b6c1e2a-0000-4000-8000-000000000002",
+      "receiptHandle": "AQEB-fixture-receipt-02",
+      "body": "{\"event_id\":\"evt-c856d916\",\"machine_id\":\"MF-7720\",\"kind\":\"fuel\",\"ts\":\"2026-12-08T20:58:30Z\",\"value\":41.9}",
+      "attributes": {
+        "ApproximateReceiveCount": "1",
+        "SentTimestamp": "1796800002000",
+        "SenderId": "AIDAFIXTURESENDER",
+        "ApproximateFirstReceiveTimestamp": "1796800002500"
+      },
+      "messageAttributes": {},
+      "md5OfBody": "5bdc9c6e91b58998a14233261b611994",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:eu-central-1:123456789012:fleet-ingest",
+      "awsRegion": "eu-central-1"
+    },
+    {
+      "messageId": "0b6c1e2a-0000-4000-8000-000000000003",
+      "receiptHandle": "AQEB-fixture-receipt-03",
+      "body": "not json at all",
+      "attributes": {
+        "ApproximateReceiveCount": "1",
+        "SentTimestamp": "1796800003000",
+        "SenderId": "AIDAFIXTURESENDER",
+        "ApproximateFirstReceiveTimestamp": "1796800003500"
+      },
+      "messageAttributes": {},
+      "md5OfBody": "963a8b47bac04e57138d0c0bb4b2a0c3",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:eu-central-1:123456789012:fleet-ingest",
+      "awsRegion": "eu-central-1"
+    },
+    {
+      "messageId": "0b6c1e2a-0000-4000-8000-000000000004",
+      "receiptHandle": "AQEB-fixture-receipt-04",
+      "body": "{\"event_id\":\"evt-e1639a59\",\"machine_id\":\"FT-0942\",\"kind\":\"hours\",\"ts\":\"2026-12-08T18:56:00Z\",\"value\":8.1}",
+      "attributes": {
+        "ApproximateReceiveCount": "1",
+        "SentTimestamp": "1796800004000",
+        "SenderId": "AIDAFIXTURESENDER",
+        "ApproximateFirstReceiveTimestamp": "1796800004500"
+      },
+      "messageAttributes": {},
+      "md5OfBody": "294e1036c1453f694cfd5ace6804e9e8",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:eu-central-1:123456789012:fleet-ingest",
+      "awsRegion": "eu-central-1"
+    },
+    {
+      "messageId": "0b6c1e2a-0000-4000-8000-000000000005",
+      "receiptHandle": "AQEB-fixture-receipt-05",
+      "body": "{\"event_id\":\"evt-b00740dd\",\"machine_id\":\"FT-0942\",\"kind\":\"fuel\",\"ts\":\"2026-12-08T19:00:30Z\",\"value\":170.9}",
+      "attributes": {
+        "ApproximateReceiveCount": "1",
+        "SentTimestamp": "1796800005000",
+        "SenderId": "AIDAFIXTURESENDER",
+        "ApproximateFirstReceiveTimestamp": "1796800005500"
+      },
+      "messageAttributes": {},
+      "md5OfBody": "0e2643162db42ae0c7968ae446186789",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:eu-central-1:123456789012:fleet-ingest",
+      "awsRegion": "eu-central-1"
+    },
+    {
+      "messageId": "0b6c1e2a-0000-4000-8000-000000000006",
+      "receiptHandle": "AQEB-fixture-receipt-06",
+      "body": "{\"event_id\":\"evt-c856d916\",\"machine_id\":\"MF-7720\",\"kind\":\"fuel\",\"ts\":\"2026-12-08T20:58:30Z\",\"value\":41.9}",
+      "attributes": {
+        "ApproximateReceiveCount": "1",
+        "SentTimestamp": "1796800006000",
+        "SenderId": "AIDAFIXTURESENDER",
+        "ApproximateFirstReceiveTimestamp": "1796800006500"
+      },
+      "messageAttributes": {},
+      "md5OfBody": "5bdc9c6e91b58998a14233261b611994",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:eu-central-1:123456789012:fleet-ingest",
+      "awsRegion": "eu-central-1"
+    },
+    {
+      "messageId": "0b6c1e2a-0000-4000-8000-000000000007",
+      "receiptHandle": "AQEB-fixture-receipt-07",
+      "body": "{\"event_id\":\"evt-0badf00d\",\"machine_id\":\"MF-7720\",\"kind\":\"hours\",\"ts\":\"2026-12-08T18:00:00Z\",\"value\":3.0,\"source\":\"can-bus\"}",
+      "attributes": {
+        "ApproximateReceiveCount": "1",
+        "SentTimestamp": "1796800007000",
+        "SenderId": "AIDAFIXTURESENDER",
+        "ApproximateFirstReceiveTimestamp": "1796800007500"
+      },
+      "messageAttributes": {},
+      "md5OfBody": "f47996d5e279e933fee81aaf5596e2e8",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:eu-central-1:123456789012:fleet-ingest",
+      "awsRegion": "eu-central-1"
+    },
+    {
+      "messageId": "0b6c1e2a-0000-4000-8000-000000000008",
+      "receiptHandle": "AQEB-fixture-receipt-08",
+      "body": "{\"event_id\":\"evt-09c5ad78\",\"machine_id\":\"CH-5518\",\"kind\":\"fault\",\"ts\":\"2026-12-02T12:02:00Z\",\"value\":1203}",
+      "attributes": {
+        "ApproximateReceiveCount": "1",
+        "SentTimestamp": "1796800008000",
+        "SenderId": "AIDAFIXTURESENDER",
+        "ApproximateFirstReceiveTimestamp": "1796800008500"
+      },
+      "messageAttributes": {},
+      "md5OfBody": "4bf9c4a68b81201fb8760d9ddd9c3394",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:eu-central-1:123456789012:fleet-ingest",
+      "awsRegion": "eu-central-1"
+    },
+    {
+      "messageId": "0b6c1e2a-0000-4000-8000-000000000009",
+      "receiptHandle": "AQEB-fixture-receipt-09",
+      "body": "{\"event_id\":\"evt-3234abcd\",\"machine_id\":\"FT-0942\",\"kind\":\"fuel\",\"ts\":\"2026-12-08T18:00:00Z\",\"value\":1200}",
+      "attributes": {
+        "ApproximateReceiveCount": "1",
+        "SentTimestamp": "1796800009000",
+        "SenderId": "AIDAFIXTURESENDER",
+        "ApproximateFirstReceiveTimestamp": "1796800009500"
+      },
+      "messageAttributes": {},
+      "md5OfBody": "8c972b6de372aa5395878ae324d99481",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:eu-central-1:123456789012:fleet-ingest",
+      "awsRegion": "eu-central-1"
+    },
+    {
+      "messageId": "0b6c1e2a-0000-4000-8000-000000000010",
+      "receiptHandle": "AQEB-fixture-receipt-10",
+      "body": "{\"event_id\":\"evt-e17f2d0b\",\"machine_id\":\"CH-5518\",\"kind\":\"hours\",\"ts\":\"2026-12-08T16:24:00Z\",\"value\":9.2}",
+      "attributes": {
+        "ApproximateReceiveCount": "1",
+        "SentTimestamp": "1796800010000",
+        "SenderId": "AIDAFIXTURESENDER",
+        "ApproximateFirstReceiveTimestamp": "1796800010500"
+      },
+      "messageAttributes": {},
+      "md5OfBody": "c163efec5ad834c9bb7f97ca92fb31a7",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:eu-central-1:123456789012:fleet-ingest",
+      "awsRegion": "eu-central-1"
+    }
+  ]
+}

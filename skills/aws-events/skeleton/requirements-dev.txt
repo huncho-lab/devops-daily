@@ -1,0 +1,3 @@
+# MOVE TO: skills/aws-events/requirements-dev.txt  (criterion 1)
+# TODO: pytest, pytest-cov, boto3, moto[sqs,dynamodb] each pinned with ==
+#       (pip install them in your venv, then read the exact versions from `pip freeze`)
