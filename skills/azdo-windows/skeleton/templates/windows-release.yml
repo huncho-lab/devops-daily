@@ -1,0 +1,6 @@
+# TODO: you write this template. azure-pipelines.yml extends it.
+#
+# TODO: typed parameters (which values would another team want to change?)
+# TODO: stage Package: build one zip, publish it, set its SHA-256 as an output variable
+# TODO: stage DeployStaging: deployment job, VM environment, rolling, maxParallel 1
+# TODO: stage DeployProd: the same steps without copy-paste, only on main, after staging

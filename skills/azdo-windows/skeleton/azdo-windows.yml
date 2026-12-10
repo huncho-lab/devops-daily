@@ -1,0 +1,5 @@
+# TODO: move to .github/workflows/azdo-windows.yml and write it.
+#
+# TODO: triggers (push to task/** with a paths filter, workflow_dispatch), permissions
+# TODO: job on windows-2022: Python, PSScriptAnalyzer, Pester (pinned version)
+# TODO: job on ubuntu-24.04: pinned check-jsonschema on the two Azure YAML files
