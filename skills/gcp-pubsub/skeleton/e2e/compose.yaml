@@ -1,0 +1,6 @@
+# TODO (criterion 6): services
+#   pubsub    : google-cloud-cli:emulators image, Pub/Sub emulator on 0.0.0.0:8085, health check
+#   firestore : same image, Firestore emulator on 0.0.0.0:8080, health check
+#   app       : your image, STORE_BACKEND=firestore, FIRESTORE_EMULATOR_HOST=firestore:8080,
+#               GOOGLE_CLOUD_PROJECT=demo-faultsink, depends_on service_healthy, health check
+# Pin exact image tags.

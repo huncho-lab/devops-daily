@@ -1,0 +1,8 @@
+# TODO (criteria 4-8): move to .github/workflows/gcp-pubsub.yml
+#   on: push (task/**, paths filter) + workflow_dispatch ; permissions: contents: read ; concurrency per ref
+#   jobs (ubuntu-24.04, timeout-minutes <= 15, uses: pinned to full SHAs with # vX.Y.Z comments):
+#     test      : setup-python 3.12 + pip cache, Firestore emulator, pytest --cov=src --cov-fail-under=85, shellcheck
+#     container : build, run with PORT=9090, docker exec id -u == 10001, smoke.sh 4/4
+#     e2e       : compose up --wait, publish.py, if: always() logs + down -v
+#     terraform : fmt -check, init -backend=false, validate, tflint (pinned), terraform test (exact version)
+#   Optional: a step summary table with the numbers.

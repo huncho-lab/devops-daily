@@ -1,0 +1,532 @@
+[
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1kMmFmMjhlOSIsIm1hY2hpbmVfaWQiOiJWVC0zMTA1IiwiY29kZSI6MTEwLCJzZXZlcml0eSI6ImNyaXRpY2FsIiwidHMiOiIyMDI2LTEyLTEwVDEyOjU2OjQyWiJ9",
+      "messageId": "1000000000009616",
+      "message_id": "1000000000009616",
+      "publishTime": "2026-12-10T12:56:42.340Z",
+      "publish_time": "2026-12-10T12:56:42.340Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC0zY2VkN2NiOCIsIm1hY2hpbmVfaWQiOiJWVC0zMTA1IiwiY29kZSI6MTIwMywic2V2ZXJpdHkiOiJjcml0aWNhbCIsInRzIjoiMjAyNi0xMi0xMFQwOTo0OTozMFoifQ==",
+      "messageId": "1000000000004730",
+      "message_id": "1000000000004730",
+      "publishTime": "2026-12-10T09:49:30.730Z",
+      "publish_time": "2026-12-10T09:49:30.730Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1lNzFhMDdkNiIsIm1hY2hpbmVfaWQiOiJDSC01NTE4IiwiY29kZSI6MzMwMSwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA4OjU4OjMwWiJ9",
+      "messageId": "1000000000003165",
+      "message_id": "1000000000003165",
+      "publishTime": "2026-12-10T08:58:30.270Z",
+      "publish_time": "2026-12-10T08:58:30.270Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC01NjgyZGJjNyIsIm1hY2hpbmVfaWQiOiJNRi03NzIwIiwiY29kZSI6OTk5OSwic2V2ZXJpdHkiOiJ3YXJuaW5nIiwidHMiOiIyMDI2LTEyLTEwVDEwOjI1OjQ2WiJ9",
+      "messageId": "1000000000007159",
+      "message_id": "1000000000007159",
+      "publishTime": "2026-12-10T10:25:46.871Z",
+      "publish_time": "2026-12-10T10:25:46.871Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1hNDdmYTdhOCIsIm1hY2hpbmVfaWQiOiJGVC0wOTQyIiwiY29kZSI6MTIwMywic2V2ZXJpdHkiOiJ3YXJuaW5nIiwidHMiOiIyMDI2LTEyLTEwVDA2OjA4OjUyWiJ9",
+      "messageId": "1000000000001029",
+      "message_id": "1000000000001029",
+      "publishTime": "2026-12-10T06:08:52.218Z",
+      "publish_time": "2026-12-10T06:08:52.218Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1kMDE4ZDU0OCIsIm1hY2hpbmVfaWQiOiJWVC0zMTA1IiwiY29kZSI6NDExLCJzZXZlcml0eSI6ImNyaXRpY2FsIiwidHMiOiIyMDI2LTEyLTEwVDExOjEyOjI4WiJ9",
+      "messageId": "1000000000007404",
+      "message_id": "1000000000007404",
+      "publishTime": "2026-12-10T11:12:28.475Z",
+      "publish_time": "2026-12-10T11:12:28.475Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1iMzJjODQ5YiIsIm1hY2hpbmVfaWQiOiJGVC0wOTQyIiwiY29kZSI6MTIwMywic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDExOjE3OjI5WiJ9",
+      "messageId": "1000000000008251",
+      "message_id": "1000000000008251",
+      "publishTime": "2026-12-10T11:17:29.360Z",
+      "publish_time": "2026-12-10T11:17:29.360Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC01YWZlNGJjZCIsIm1hY2hpbmVfaWQiOiJGVC0wOTQyIiwiY29kZSI6MjY1MCwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA3OjU2OjUwWiJ9",
+      "messageId": "1000000000002270",
+      "message_id": "1000000000002270",
+      "publishTime": "2026-12-10T07:56:50.742Z",
+      "publish_time": "2026-12-10T07:56:50.742Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1iNTZhOGM0YSIsIm1hY2hpbmVfaWQiOiJGVC0wOTQyIiwiY29kZSI6OTk5OSwic2V2ZXJpdHkiOiJ3YXJuaW5nIiwidHMiOiIyMDI2LTEyLTEwVDEzOjMzOjI2WiJ9",
+      "messageId": "1000000000010557",
+      "message_id": "1000000000010557",
+      "publishTime": "2026-12-10T13:33:26.137Z",
+      "publish_time": "2026-12-10T13:33:26.137Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC0xNzlkMDEyZiIsIm1hY2hpbmVfaWQiOiJDSC01NTE4IiwiY29kZSI6MjY1MCwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDEwOjUyOjE3WiJ9",
+      "messageId": "1000000000005577",
+      "message_id": "1000000000005577",
+      "publishTime": "2026-12-10T10:52:17.253Z",
+      "publish_time": "2026-12-10T10:52:17.253Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC0zNGUxMDk4MSIsIm1hY2hpbmVfaWQiOiJWVC0zMTA1IiwiY29kZSI6NDExLCJzZXZlcml0eSI6Indhcm5pbmciLCJ0cyI6IjIwMjYtMTItMTBUMDg6NDU6MDlaIn0=",
+      "messageId": "1000000000003144",
+      "message_id": "1000000000003144",
+      "publishTime": "2026-12-10T08:45:09.750Z",
+      "publish_time": "2026-12-10T08:45:09.750Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC03YmI1ZWFkOCIsIm1hY2hpbmVfaWQiOiJNRi03NzIwIiwiY29kZSI6MTIwMywic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA2OjUxOjEzWiJ9",
+      "messageId": "1000000000001254",
+      "message_id": "1000000000001254",
+      "publishTime": "2026-12-10T06:51:13.915Z",
+      "publish_time": "2026-12-10T06:51:13.915Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC00YWE2YTVhMSIsIm1hY2hpbmVfaWQiOiJDSC01NTE4IiwiY29kZSI6OTk5OSwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA2OjA2OjE4WiJ9",
+      "messageId": "1000000000000107",
+      "message_id": "1000000000000107",
+      "publishTime": "2026-12-10T06:06:18.499Z",
+      "publish_time": "2026-12-10T06:06:18.499Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1mNGYwZTliZSIsIm1hY2hpbmVfaWQiOiJGVC0wOTQyIiwiY29kZSI6MSwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDEwOjAwOjE0WiJ9",
+      "messageId": "1000000000006555",
+      "message_id": "1000000000006555",
+      "publishTime": "2026-12-10T10:00:14.493Z",
+      "publish_time": "2026-12-10T10:00:14.493Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC02NTJiN2FlOSIsIm1hY2hpbmVfaWQiOiJNRi03NzIwIiwiY29kZSI6MzMwMSwic2V2ZXJpdHkiOiJjcml0aWNhbCIsInRzIjoiMjAyNi0xMi0xMFQxNTowNDowOFoifQ==",
+      "messageId": "1000000000014671",
+      "message_id": "1000000000014671",
+      "publishTime": "2026-12-10T15:04:08.924Z",
+      "publish_time": "2026-12-10T15:04:08.924Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC03YmI1ZWFkOCIsIm1hY2hpbmVfaWQiOiJNRi03NzIwIiwiY29kZSI6MTIwMywic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA2OjUxOjEzWiJ9",
+      "messageId": "1000000000001254",
+      "message_id": "1000000000001254",
+      "publishTime": "2026-12-10T06:51:13.915Z",
+      "publish_time": "2026-12-10T06:51:13.915Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC0yYTY1ZmNiMCIsIm1hY2hpbmVfaWQiOiJDSC01NTE4IiwiY29kZSI6MjM3LCJzZXZlcml0eSI6ImluZm8iLCJ0cyI6IjIwMjYtMTItMTBUMTE6MDQ6MzlaIn0=",
+      "messageId": "1000000000007416",
+      "message_id": "1000000000007416",
+      "publishTime": "2026-12-10T11:04:39.250Z",
+      "publish_time": "2026-12-10T11:04:39.250Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1hZmU5ZDlhNyIsIm1hY2hpbmVfaWQiOiJWVC0zMTA1IiwiY29kZSI6MjY1MCwic2V2ZXJpdHkiOiJ3YXJuaW5nIiwidHMiOiIyMDI2LTEyLTEwVDE0OjQ0OjE5WiJ9",
+      "messageId": "1000000000013275",
+      "message_id": "1000000000013275",
+      "publishTime": "2026-12-10T14:44:19.712Z",
+      "publish_time": "2026-12-10T14:44:19.712Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC0zODIzMmNhZiIsIm1hY2hpbmVfaWQiOiJDSC01NTE4IiwiY29kZSI6OTk5OSwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA2OjA2OjE4WiIsInNoaWZ0IjoibmlnaHQifQ==",
+      "messageId": "1000000000016429",
+      "message_id": "1000000000016429",
+      "publishTime": "2026-12-10T12:01:00.000Z",
+      "publish_time": "2026-12-10T12:01:00.000Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC0wN2Q1N2M3OCIsIm1hY2hpbmVfaWQiOiJDSC01NTE4IiwiY29kZSI6MTIwMywic2V2ZXJpdHkiOiJ3YXJuaW5nIiwidHMiOiIyMDI2LTEyLTEwVDEyOjU1OjMzWiJ9",
+      "messageId": "1000000000009721",
+      "message_id": "1000000000009721",
+      "publishTime": "2026-12-10T12:55:33.872Z",
+      "publish_time": "2026-12-10T12:55:33.872Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1iYjdjZTNhNiIsIm1hY2hpbmVfaWQiOiJWVC0zMTA1IiwiY29kZSI6NDExLCJzZXZlcml0eSI6ImNyaXRpY2FsIiwidHMiOiIyMDI2LTEyLTEwVDA3OjQ1OjIxWiJ9",
+      "messageId": "1000000000002095",
+      "message_id": "1000000000002095",
+      "publishTime": "2026-12-10T07:45:21.046Z",
+      "publish_time": "2026-12-10T07:45:21.046Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1lZjJmZDcxNCIsIm1hY2hpbmVfaWQiOiJDSC01NTE4IiwiY29kZSI6MzMwMSwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDE0OjE2OjU2WiJ9",
+      "messageId": "1000000000012565",
+      "message_id": "1000000000012565",
+      "publishTime": "2026-12-10T14:16:56.705Z",
+      "publish_time": "2026-12-10T14:16:56.705Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1lNGY3MWZkOSIsIm1hY2hpbmVfaWQiOiJWVC0zMTA1IiwiY29kZSI6MTIwMywic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDEzOjMzOjE3WiJ9",
+      "messageId": "1000000000011950",
+      "message_id": "1000000000011950",
+      "publishTime": "2026-12-10T13:33:17.958Z",
+      "publish_time": "2026-12-10T13:33:17.958Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1hNzMyZmUwMiIsIm1hY2hpbmVfaWQiOiJDSC01NTE4IiwiY29kZSI6MjM3LCJzZXZlcml0eSI6ImluZm8iLCJ0cyI6IjIwMjYtMTItMTBUMDc6MDk6NTlaIn0=",
+      "messageId": "1000000000002211",
+      "message_id": "1000000000002211",
+      "publishTime": "2026-12-10T07:09:59.199Z",
+      "publish_time": "2026-12-10T07:09:59.199Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "data": 12345,
+      "messageId": "1000000000015813"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1hZTUwNDA0OSIsIm1hY2hpbmVfaWQiOiJmdC0wOTQyIiwiY29kZSI6OTk5OSwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA2OjA2OjE4WiJ9",
+      "messageId": "1000000000017936",
+      "message_id": "1000000000017936",
+      "publishTime": "2026-12-10T12:03:00.000Z",
+      "publish_time": "2026-12-10T12:03:00.000Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "not-base64!!",
+      "messageId": "1000000000015841",
+      "message_id": "1000000000015841",
+      "publishTime": "2026-12-10T12:00:00.000Z",
+      "publish_time": "2026-12-10T12:00:00.000Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1hMTYxODdlNiIsIm1hY2hpbmVfaWQiOiJDSC01NTE4IiwiY29kZSI6dHJ1ZSwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA2OjA2OjE4WiJ9",
+      "messageId": "1000000000018880",
+      "message_id": "1000000000018880",
+      "publishTime": "2026-12-10T12:04:00.000Z",
+      "publish_time": "2026-12-10T12:04:00.000Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC0zNWQyZDZiMiIsIm1hY2hpbmVfaWQiOiJGVC0wOTQyIiwiY29kZSI6OTk5OSwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA5OjU4OjMwWiJ9",
+      "messageId": "1000000000003218",
+      "message_id": "1000000000003218",
+      "publishTime": "2026-12-10T09:58:30.661Z",
+      "publish_time": "2026-12-10T09:58:30.661Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC05YzZkYzUwMiIsIm1hY2hpbmVfaWQiOiJDSC01NTE4IiwiY29kZSI6OTk5OSwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTAyLTMwVDEwOjAwOjAwWiJ9",
+      "messageId": "1000000000019381",
+      "message_id": "1000000000019381",
+      "publishTime": "2026-12-10T12:06:00.000Z",
+      "publish_time": "2026-12-10T12:06:00.000Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1jZmI2MDY1YiIsIm1hY2hpbmVfaWQiOiJNRi03NzIwIiwiY29kZSI6MjY1MCwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA4OjE2OjQ4WiJ9",
+      "messageId": "1000000000002809",
+      "message_id": "1000000000002809",
+      "publishTime": "2026-12-10T08:16:48.013Z",
+      "publish_time": "2026-12-10T08:16:48.013Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1iMzJjODQ5YiIsIm1hY2hpbmVfaWQiOiJGVC0wOTQyIiwiY29kZSI6MTIwMywic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDExOjE3OjI5WiJ9",
+      "messageId": "1000000000008251",
+      "message_id": "1000000000008251",
+      "publishTime": "2026-12-10T11:17:29.360Z",
+      "publish_time": "2026-12-10T11:17:29.360Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC01YWZlNGJjZCIsIm1hY2hpbmVfaWQiOiJGVC0wOTQyIiwiY29kZSI6MjY1MCwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA3OjU2OjUwWiJ9",
+      "messageId": "1000000000015517",
+      "message_id": "1000000000015517",
+      "publishTime": "2026-12-10T07:56:50.742Z",
+      "publish_time": "2026-12-10T07:56:50.742Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC05Mzg2ZDhkYyIsIm1hY2hpbmVfaWQiOiJDSC01NTE4IiwiY29kZSI6OTk5OSwic2V2ZXJpdHkiOiJ3YXJuaW5nIiwidHMiOiIyMDI2LTEyLTEwVDE0OjQ5OjU1WiJ9",
+      "messageId": "1000000000013786",
+      "message_id": "1000000000013786",
+      "publishTime": "2026-12-10T14:49:55.446Z",
+      "publish_time": "2026-12-10T14:49:55.446Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1iNTZhOGM0YSIsIm1hY2hpbmVfaWQiOiJGVC0wOTQyIiwiY29kZSI6OTk5OSwic2V2ZXJpdHkiOiJ3YXJuaW5nIiwidHMiOiIyMDI2LTEyLTEwVDEzOjMzOjI2WiJ9",
+      "messageId": "1000000000015807",
+      "message_id": "1000000000015807",
+      "publishTime": "2026-12-10T13:33:26.137Z",
+      "publish_time": "2026-12-10T13:33:26.137Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC0xMkFCMzRDRCIsIm1hY2hpbmVfaWQiOiJDSC01NTE4IiwiY29kZSI6OTk5OSwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA2OjA2OjE4WiJ9",
+      "messageId": "1000000000016986",
+      "message_id": "1000000000016986",
+      "publishTime": "2026-12-10T12:02:00.000Z",
+      "publish_time": "2026-12-10T12:02:00.000Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC0zNWQyZDZiMiIsIm1hY2hpbmVfaWQiOiJGVC0wOTQyIiwiY29kZSI6OTk5OSwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA5OjU4OjMwWiJ9",
+      "messageId": "1000000000003218",
+      "message_id": "1000000000003218",
+      "publishTime": "2026-12-10T09:58:30.661Z",
+      "publish_time": "2026-12-10T09:58:30.661Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC00MGQ1ZjgzMyIsIm1hY2hpbmVfaWQiOiJNRi03NzIwIiwiY29kZSI6MTIwMywic2V2ZXJpdHkiOiJjcml0aWNhbCIsInRzIjoiMjAyNi0xMi0xMFQxMjo1OTo0NloifQ==",
+      "messageId": "1000000000009017",
+      "message_id": "1000000000009017",
+      "publishTime": "2026-12-10T12:59:46.138Z",
+      "publish_time": "2026-12-10T12:59:46.138Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC04N2FlYTM3NSIsIm1hY2hpbmVfaWQiOiJNRi03NzIwIiwiY29kZSI6MjY1MCwic2V2ZXJpdHkiOiJpbmZvIiwidHMiOiIyMDI2LTEyLTEwVDA5OjQwOjA0WiJ9",
+      "messageId": "1000000000004094",
+      "message_id": "1000000000004094",
+      "publishTime": "2026-12-10T09:40:04.186Z",
+      "publish_time": "2026-12-10T09:40:04.186Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC1iMTVmZDBjMCIsIm1hY2hpbmVfaWQiOiJNRi03NzIwIiwiY29kZSI6MzMwMSwic2V2ZXJpdHkiOiJ3YXJuaW5nIiwidHMiOiIyMDI2LTEyLTEwVDEzOjEyOjEzWiJ9",
+      "messageId": "1000000000011337",
+      "message_id": "1000000000011337",
+      "publishTime": "2026-12-10T13:12:13.578Z",
+      "publish_time": "2026-12-10T13:12:13.578Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  },
+  {
+    "message": {
+      "attributes": {
+        "source": "telematics-gw"
+      },
+      "data": "eyJldmVudF9pZCI6ImV2dC03ZTNjOTkzNCIsIm1hY2hpbmVfaWQiOiJDSC01NTE4IiwiY29kZSI6OTk5OSwic2V2ZXJpdHkiOiJDUklUSUNBTCIsInRzIjoiMjAyNi0xMi0xMFQwNjowNjoxOFoifQ==",
+      "messageId": "1000000000019124",
+      "message_id": "1000000000019124",
+      "publishTime": "2026-12-10T12:05:00.000Z",
+      "publish_time": "2026-12-10T12:05:00.000Z"
+    },
+    "subscription": "projects/agco-fleet-dev/subscriptions/faults-push"
+  }
+]

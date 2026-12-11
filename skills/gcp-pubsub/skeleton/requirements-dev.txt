@@ -1,0 +1,1 @@
+# TODO: -r requirements.txt plus pytest, pytest-cov, google-cloud-pubsub (for e2e/publish.py), all pinned with ==
