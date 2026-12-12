@@ -1,0 +1,16 @@
+# Move to .github/workflows/edge-incident.yml (repo root). Criteria 1, 3, 5, 7, 8.
+#
+# TODO: on push to task/** (paths: skills/edge-incident/** and this file) + workflow_dispatch.
+# TODO: permissions: contents: read. concurrency per ref.
+# TODO: every uses: pinned to a full commit SHA with a version comment.
+# TODO: job lint (ubuntu-24.04, timeout <= 5): shellcheck on scripts/*.sh, sha256sum -c server/SHA256SUMS.
+# TODO: job healthy (needs lint, ubuntu-24.04, timeout <= 10): provision -> smoke 4/4.
+# TODO: job drill (needs lint, ubuntu-24.04, timeout <= 10), strategy.matrix.scenario =
+#         [none, cert_expired, port_conflict, dns, disk_full, permissions], fail-fast: false.
+#   provision -> smoke (must be 4/4) -> record item count -> break.sh <scenario>
+#   -> smoke, ASSERT exit 0 for none and exactly 1 for every fault
+#   -> collect.sh evidence-<scenario> -> upload artifact evidence-<scenario> (if: always())
+#   -> diagnose.sh with NO scenario in its environment; ASSERT its last line == "diagnosis: <scenario>"
+#   -> fix.sh <scenario> -> smoke 4/4 -> ASSERT item count >= the recorded count -> fix.sh again (idempotent)
+#   -> step summary row
+#   -> if: always(): systemctl status, journalctl -n 50 of the 3 units, df -h, ss -ltnp

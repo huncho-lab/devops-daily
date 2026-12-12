@@ -1,0 +1,22 @@
+# GIVEN, don't edit. Installed by provision.sh as /etc/systemd/system/inventory.service
+[Unit]
+Description=inventory API (edge-1)
+After=network-online.target pricing.service
+Wants=network-online.target
+StartLimitIntervalSec=30
+StartLimitBurst=3
+
+[Service]
+User=inventory
+Group=inventory
+Environment=HOST=127.0.0.1
+Environment=PORT=8090
+Environment=DB_PATH=/var/lib/inventory/db/inventory.db
+Environment=PRICING_URL=http://pricing.internal:8091
+ExecStart=/usr/bin/python3 /opt/edge/inventory.py
+Restart=on-failure
+RestartSec=1
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
