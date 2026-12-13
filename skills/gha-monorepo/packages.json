@@ -1,0 +1,16 @@
+{
+  "root": "skills/gha-monorepo",
+  "global": [
+    "skills/gha-monorepo/packages.json",
+    ".github/workflows/monorepo.yml",
+    ".github/actions/setup-monorepo-py/"
+  ],
+  "ignore_suffixes": [".md"],
+  "packages": {
+    "libs/common": {"deps": []},
+    "libs/money": {"deps": ["libs/common"]},
+    "services/api": {"deps": ["libs/common", "libs/money"]},
+    "services/worker": {"deps": ["libs/common"]},
+    "tools/cli": {"deps": []}
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "root": "skills/gha-monorepo",
+  "global": [],
+  "ignore_suffixes": [".md"],
+  "packages": {
+    "libs/common": {"deps": []},
+    "services/api": {"deps": ["libs/common", "libs/nope"]}
+  }
+}

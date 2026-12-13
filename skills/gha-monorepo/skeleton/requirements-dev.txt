@@ -1,0 +1,2 @@
+# Move to skills/gha-monorepo/requirements-dev.txt.
+# TODO: pin pytest with == (the same version the packages use is a good choice).

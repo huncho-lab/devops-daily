@@ -1,0 +1,10 @@
+{
+  "root": "skills/gha-monorepo",
+  "global": [],
+  "ignore_suffixes": [".md"],
+  "packages": {
+    "libs/common": {"deps": ["services/worker"]},
+    "services/worker": {"deps": ["libs/common"]},
+    "tools/cli": {"deps": []}
+  }
+}

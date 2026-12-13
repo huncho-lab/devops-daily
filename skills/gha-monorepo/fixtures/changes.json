@@ -1,0 +1,14 @@
+[
+  {"name": "cli-only", "files": ["skills/gha-monorepo/tools/cli/cli/main.py"]},
+  {"name": "common-code", "files": ["skills/gha-monorepo/libs/common/common/text.py"]},
+  {"name": "money-test", "files": ["skills/gha-monorepo/libs/money/tests/test_huf.py"]},
+  {"name": "docs-only", "files": ["skills/gha-monorepo/README.md", "skills/gha-monorepo/services/api/README.md", "days/2026-12-13/NOTES.md"]},
+  {"name": "uppercase-md", "files": ["skills/gha-monorepo/libs/money/CHANGELOG.MD"]},
+  {"name": "workflow", "files": [".github/workflows/monorepo.yml"]},
+  {"name": "composite-action", "files": [".github/actions/setup-monorepo-py/action.yml"]},
+  {"name": "manifest", "files": ["skills/gha-monorepo/packages.json"]},
+  {"name": "boundary", "files": ["skills/gha-monorepo/libs/common2/x.py", "skills/gha-monorepo/services/apiary/y.py", "skills/gha-monorepo/tools/cli"]},
+  {"name": "outside", "files": ["skills/edge-incident/scripts/smoke.sh", ".github/workflows/edge-incident.yml", "README.md"]},
+  {"name": "messy-input", "files": ["./skills/gha-monorepo/services/worker/worker/jobs.py", "", "  skills/gha-monorepo/tools/cli/tests/test_main.py  ", "skills/gha-monorepo/services/worker/worker/jobs.py"]},
+  {"name": "api-requirements", "files": ["skills/gha-monorepo/services/api/requirements.txt"]}
+]

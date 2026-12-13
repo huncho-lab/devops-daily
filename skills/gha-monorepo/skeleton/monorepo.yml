@@ -1,0 +1,29 @@
+# Move to .github/workflows/monorepo.yml (repo root). Criteria 1-8.
+#
+# TODO: on: push to task/** (paths: skills/gha-monorepo/**, .github/workflows/monorepo.yml,
+#       .github/actions/setup-monorepo-py/**) + workflow_dispatch with a boolean input `all` (default false).
+# TODO: permissions: contents: read (top level). concurrency: workflow + ref, cancel-in-progress: true.
+# TODO: every uses: pinned to a full commit SHA with a version comment. ubuntu-24.04, timeout-minutes <= 10.
+#
+# TODO: job changes
+#   - checkout with fetch-depth: 0
+#   - sha256sum -c SHA256SUMS (in skills/gha-monorepo), pytest on YOUR tests (tests/)
+#   - changed files: git diff --name-only <before> <sha>; ALL packages when dispatched with all=true,
+#     when before is 0000000..., or when before isn't in the history (force push)
+#   - print the changed files, run scripts/changed.py, print the matrix
+#   - outputs: matrix (the JSON) and has_packages ('true'/'false')
+#
+# TODO: job test (needs changes, if has_packages == 'true')
+#   - strategy.matrix: ${{ fromJSON(needs.changes.outputs.matrix) }}, fail-fast: false
+#   - name: test ${{ matrix.package }}
+#   - checkout, your composite action (uses: ./.github/actions/setup-monorepo-py)
+#   - pytest in the package dir with PYTHONPATH covering libs/common and libs/money,
+#     --junitxml, upload artifact junit-${{ matrix.slug }}
+#
+# TODO: job gate (needs [changes, test], if: always())
+#   - fail when any needed job is failure or cancelled; pass when test was skipped
+#   - step summary: changed-file count, matrix legs, each needs.<job>.result
+#
+# TODO: job metrics (needs gate, if: always()), job-level permissions: actions: read, contents: read
+#   - gh api the last 50 runs of monorepo.yml on this branch (GH_TOKEN: ${{ github.token }}) -> runs.json
+#   - scripts/ci_metrics.py runs.json >> "$GITHUB_STEP_SUMMARY"; also --format json -> artifact ci-metrics

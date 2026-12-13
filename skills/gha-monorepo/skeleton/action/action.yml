@@ -1,0 +1,11 @@
+# Move to .github/actions/setup-monorepo-py/action.yml (repo root). Criterion 4.
+# A COMPOSITE action: the "set up Python for one package" steps, written once, used by every matrix leg.
+#
+# TODO: name, description.
+# TODO: inputs: package-path (required), python-version (default "3.12").
+# TODO: outputs: python-version (value: from the setup-python step's output).
+# TODO: runs.using: composite. Steps:
+#   - actions/setup-python pinned to a full SHA (+ version comment), cache: pip,
+#     cache-dependency-path: the package's requirements.txt
+#   - pip install -r <package-path>/requirements.txt   (every run: step needs `shell: bash`)
+#   - print the Python version and the package path
