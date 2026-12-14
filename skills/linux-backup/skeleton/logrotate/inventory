@@ -1,0 +1,6 @@
+# Skeleton: TODOs only. Installed to /etc/logrotate.d/inventory. Criterion 7.
+# TODO: /var/log/inventory/*.log {
+# TODO:   daily, rotate 14, compress + delaycompress, missingok, notifempty
+# TODO:   su (the directory belongs to inventory), create 0640 inventory inventory
+# TODO:   sharedscripts + postrotate that sends SIGHUP to inventory-writer.service
+# TODO: }

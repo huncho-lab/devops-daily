@@ -1,0 +1,7 @@
+# Skeleton: TODOs only. Template unit: %i is the name of the unit that failed. Criterion 6.
+[Unit]
+# TODO: Description
+
+[Service]
+# TODO: Type=oneshot; append 'ALERT <unit> failed at <UTC time>' to /var/log/inventory-backup-alerts.log
+#       (and to the journal). On a real server this is where you'd send mail / a webhook.

@@ -1,0 +1,22 @@
+# GIVEN, don't edit. Installed by provision.sh to /etc/systemd/system/.
+[Unit]
+Description=inventory-writer (busy SQLite writer for the backup drills)
+After=network.target
+
+[Service]
+Type=simple
+User=inventory
+Group=inventory
+EnvironmentFile=/etc/inventory/inventory.conf
+ExecStart=/usr/bin/python3 /opt/inventory/writer.py
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/inventory /var/log/inventory
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

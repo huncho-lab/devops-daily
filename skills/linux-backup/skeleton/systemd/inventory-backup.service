@@ -1,0 +1,10 @@
+# Skeleton: TODOs only. Installed to /etc/systemd/system/. Criterion 6.
+[Unit]
+# TODO: Description
+# TODO: OnFailure= the alert template with the failing unit's name
+
+[Service]
+# TODO: Type=oneshot, ExecStart=/usr/local/sbin/inventory-backup
+# TODO: be nice to the server (Nice=, IOSchedulingClass=)
+# TODO: hardening; it runs as root but needs no network, no home, no /usr writes
+#       (unstick table: what a WAL reader needs to write)

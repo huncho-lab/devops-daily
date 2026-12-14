@@ -1,0 +1,21 @@
+# Skeleton: TODOs only. Move to .github/workflows/linux-backup.yml (repo root).
+# Criteria 2, 5, 6, 7, 8.
+name: linux-backup
+
+# TODO: on: push to task/** with a paths filter (skills/linux-backup/** + this file) + workflow_dispatch
+# TODO: permissions: contents: read
+# TODO: concurrency: one per ref, cancel in progress
+
+jobs:
+  lint:
+    # TODO: ubuntu-24.04, timeout-minutes <= 10
+    # TODO: checkout (SHA-pinned, version comment), setup-python 3.12 (SHA-pinned)
+    # TODO: sha256sum -c SHA256SUMS (from skills/linux-backup/)
+    # TODO: pip install -r requirements-dev.txt, pytest
+    # TODO: shellcheck scripts/*.sh server/*.sh
+    steps: []
+  server:
+    # TODO: needs: lint, ubuntu-24.04, timeout-minutes <= 15
+    # TODO: provision -> drills (criteria 5-8) -> step summary
+    # TODO: if: always() diagnostics
+    steps: []

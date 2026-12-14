@@ -1,0 +1,9 @@
+# Skeleton: TODOs only. Criterion 6.
+[Unit]
+# TODO: Description
+
+[Timer]
+# TODO: OnCalendar (daily, 02:15 UTC), Persistent, RandomizedDelaySec, AccuracySec
+
+[Install]
+# TODO: WantedBy=timers.target

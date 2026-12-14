@@ -1,0 +1,2 @@
+# TODO: rename to .gitignore in skills/linux-backup/
+# TODO: __pycache__/, .pytest_cache/, *.db, *.tar.zst, *.sha256, restore-*/
