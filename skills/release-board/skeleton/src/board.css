@@ -1,0 +1,4 @@
+/* MOVE TO: skills/release-board/app/src/board.css
+   Criterion 8 (e2e): at 375 px wide no horizontal page scroll, KPI tiles in one column.
+   TODO: CSS grid for the tiles (auto-fit / minmax), the table scrolls inside its own wrapper (overflow-x: auto),
+         status colours with enough contrast, prefers-color-scheme dark if you like. */

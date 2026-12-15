@@ -1,0 +1,10 @@
+# MOVE TO: skills/release-board/compose.yaml
+# Criterion 8.
+# TODO service stream: image python:3.12.<patch>-slim; command python /srv/api/stream.py;
+#      volumes ./api and ./fixtures read-only under /srv; environment HOST=0.0.0.0, DELAY_MS=20,
+#      CHAOS_DROP_EVERY=20, REPLAY_OVERLAP=2; healthcheck with python -c urllib against /api/health;
+#      no published port (only web talks to it).
+# TODO service web: image release-board:ci (built once by CI, `build:` for local use); ports 127.0.0.1:8080:8080;
+#      environment ENV_NAME: ${ENV_NAME:?set ENV_NAME}; read_only: true + tmpfs for what nginx writes
+#      (/tmp, /var/cache/nginx); cap_drop ALL; security_opt no-new-privileges; depends_on stream service_healthy;
+#      healthcheck on /healthz; memory limit; log rotation.

@@ -1,0 +1,23 @@
+# MOVE TO: .github/workflows/release-board.yml (repo root)
+# Criteria 5 and 8.
+#
+# TODO: name, on: push to task/** with paths (skills/release-board/** and this file) + workflow_dispatch.
+# TODO: permissions: contents: read; concurrency per workflow + ref, cancel-in-progress: true.
+#
+# TODO job unit (ubuntu-24.04, timeout-minutes <= 15), every uses: pinned to a 40-char SHA + # vX.Y.Z:
+#   - checkout; sha256sum -c SHA256SUMS (from skills/release-board)
+#   - python3 -m unittest discover -s api -v
+#   - setup-node 22 with npm cache on skills/release-board/app/package-lock.json
+#   - npm ci, npm run lint, npm test, npm run build; gzipped dist/assets/*.js total printed, fail if > 200 KB
+#   - shellcheck scripts/*.sh docker/*.sh
+#
+# TODO job e2e (needs: unit, ubuntu-24.04, timeout-minutes <= 20):
+#   - build the image ONCE (docker build -t release-board:ci --build-arg REVISION=${{ github.sha }} .),
+#     print its size + `docker image inspect -f '{{.Id}}'`, fail if > 80 MB
+#   - ENV_NAME=qa: `docker run --rm -e ENV_NAME=qa release-board:ci` must exit non-zero (assert it)
+#   - ENV_NAME=staging docker compose up -d --wait; EXPECT_ENV=staging scripts/check-headers.sh http://127.0.0.1:8080
+#   - npm ci, npx playwright install --with-deps chromium, EXPECT_ENV=staging npx playwright test
+#   - recreate only web with ENV_NAME=prod (docker compose up -d --wait --no-build web), assert the running
+#     container's image Id == the Id printed after the build, run the env-banner spec with EXPECT_ENV=prod
+#   - step summary table (see criterion 8)
+#   - if: always(): docker compose ps, logs of both services, upload playwright-report (pinned), compose down -v

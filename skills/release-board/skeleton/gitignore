@@ -1,0 +1,2 @@
+# MOVE TO: skills/release-board/.gitignore
+# TODO: app/node_modules/, app/dist/, app/test-results/, app/playwright-report/, __pycache__/, .env

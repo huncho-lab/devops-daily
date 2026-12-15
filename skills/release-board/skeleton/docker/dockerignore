@@ -1,0 +1,3 @@
+# MOVE TO: skills/release-board/.dockerignore
+# TODO: allowlist style: ignore everything (*), then !app/ !docker/ ; then re-ignore app/node_modules, app/dist,
+#       app/test-results, app/playwright-report. Why: smaller context, no host node_modules in the image.
