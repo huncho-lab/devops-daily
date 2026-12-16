@@ -1,0 +1,2 @@
+# MOVE TO: skills/docker-pid1/Dockerfile.dockerignore   (criterion 3)
+# TODO allowlist: ignore everything, then re-include only what your Dockerfile COPYs

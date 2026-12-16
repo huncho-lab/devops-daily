@@ -1,0 +1,2 @@
+# MOVE TO: skills/docker-pid1/.gitignore
+# TODO __pycache__/, .pytest_cache/, *.pyc, .env, your local inspect dumps (e.g. inspect-*.json), drill output

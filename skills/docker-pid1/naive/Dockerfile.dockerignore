@@ -1,0 +1,4 @@
+# GIVEN: build context filter for naive/Dockerfile only (BuildKit reads <Dockerfile>.dockerignore first)
+*
+!app/jobd.py
+!naive/start.sh

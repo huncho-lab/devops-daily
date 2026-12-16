@@ -1,0 +1,13 @@
+# MOVE TO: skills/docker-pid1/compose.yaml   (criteria 6, 7, 8)
+# TODO one service "jobd":
+#   build: context . (your Dockerfile), image: jobd:fixed, build args APP_VERSION + GIT_SHA (with defaults)
+#   ports: only 127.0.0.1:8080:8080
+#   init: true                                   (who reaps the zombies? criterion 5)
+#   environment: GRACE_SECONDS=15
+#   stop_grace_period: 20s                       (must be longer than GRACE_SECONDS: why?)
+#   user 10001:10001, read_only: true, tmpfs /tmp, cap_drop [ALL], security_opt no-new-privileges:true
+#   volume jobd-data:/data (named volume, declared at the bottom)
+#   limits: mem_limit 128m, memswap_limit 128m (= no swap), cpus 0.5, pids_limit 64
+#   restart: on-failure:3
+#   healthcheck: the same check as the Dockerfile, interval 5s, retries 3, start_period 5s
+#   logging: json-file with max-size 5m, max-file 3

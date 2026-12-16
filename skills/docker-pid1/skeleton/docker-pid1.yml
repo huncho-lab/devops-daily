@@ -1,0 +1,31 @@
+# MOVE TO: .github/workflows/docker-pid1.yml (repo root)   (criteria 2, 3, 4, 5, 6, 7, 8)
+# TODO name; on: push to task/** with a paths filter (skills/docker-pid1/** + this file) + workflow_dispatch
+# TODO permissions: contents: read      concurrency: one group per workflow + ref, cancel-in-progress: true
+# TODO every job: runs-on ubuntu-24.04, timeout-minutes <= 15; every uses: pinned to a 40-char SHA + "# vX.Y.Z"
+# TODO defaults.run.working-directory: skills/docker-pid1 (saves a lot of cd)
+#
+# TODO job lint (C1):
+#   sha256sum -c SHA256SUMS; the 8 given jobd tests (python3 -m unittest discover -s app -v);
+#   your doctor tests; doctor.py on fixtures/containers.json: print the report, assert exit EXACTLY 2;
+#   shellcheck scripts/*.sh; hadolint (pinned version) on Dockerfile, 0 errors/warnings (C2)
+#
+# TODO job signals (C2, needs lint):
+#   build jobd:naive (-f naive/Dockerfile) and jobd:fixed (your Dockerfile, APP_VERSION + GIT_SHA build args)
+#   naive:  idle stop drill (>= 9 s, exit 137) and a 12 s job (exit 137, job lost)        -> assert all
+#   fixed:  run it like compose does (--init, GRACE_SECONDS=15, --stop-timeout 20) or with compose itself;
+#           idle stop (< 3 s, exit 0), 12 s job (exit 0, job finished, shutdown line finished 1),
+#           30 s job (exit 1, abandoned 1, stopped in < 18 s)                                -> assert all
+#   PID 1:  print /proc/1/cmdline of fixed with and without --init
+#   zombies: without --init, POST /spawn?n=5&hold=0.2, wait 2 s, /stats zombies == 5; with --init == 0
+#   doctor: docker inspect the stopped naive container | doctor.py - -> signal:SIGKILL + pid1-shell-form
+#
+# TODO job limits (C3, needs lint):
+#   compose config -q; compose up -d --wait; cgroup-report.sh == the compose limits (assert 4 values)
+#   memory: /alloc?mb=50 -> 200; separate docker run --memory 128m --memory-swap 128m (no restart) + /alloc?mb=200
+#           -> exited, 137, OOMKilled true; doctor.py on it -> oom-killed, exit 2
+#   restart: /alloc?mb=200 on the compose service -> RestartCount >= 1, healthy again within 30 s
+#   cpu:    nr_throttled before/after /burn?seconds=3: delta > 0, wall_s >= 1.6 x burned_s
+#   pids:   /spawn?n=100&hold=5 -> 503 "spawn: failed after k" with k < 64; healthz 200 again after ~6 s
+#   if: always(): compose ps, compose logs, docker inspect State, compose down -v
+#
+# TODO $GITHUB_STEP_SUMMARY table (criterion 8): one row per drill with the measured value and expected value
