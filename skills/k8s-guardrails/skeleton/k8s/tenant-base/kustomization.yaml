@@ -1,0 +1,4 @@
+# MOVE TO: skills/k8s-guardrails/k8s/tenant-base/kustomization.yaml   (criterion 3)
+# Everything every tenant gets, whatever its apps are. No namespace here: overlays set it.
+# TODO: resources: guardrails.yaml, rbac.yaml, networkpolicy.yaml
+# TODO: labels (with includeSelectors: false): app.kubernetes.io/part-of: guardrails

@@ -1,0 +1,5 @@
+# MOVE TO: skills/k8s-guardrails/k8s/team-a/networkpolicy.yaml   (criterion 6)
+# TODO: allow exactly two paths on TCP 8080, selected by pod labels (never by name or IP):
+#         web -> api   and   api -> db
+#       Under default-deny for BOTH directions, each path needs an egress rule on the client side AND an
+#       ingress rule on the server side. Nothing else: web -> db and anything from team-b stay blocked.

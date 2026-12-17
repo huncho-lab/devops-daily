@@ -1,0 +1,4 @@
+# MOVE TO: skills/k8s-guardrails/kind-config.yaml   (criterion 3)
+# TODO: kind: Cluster, apiVersion kind.x-k8s.io/v1alpha4; 1 control-plane + 1 worker is enough today.
+# TODO: keep the default CNI (kindnet). It enforces NetworkPolicy only in recent kind releases: pin a kind
+#       version that does (see the brief's unstick table) and pin the node image by tag + @sha256 digest.

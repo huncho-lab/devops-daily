@@ -1,0 +1,22 @@
+# Given, don't edit. LimitRange drill: no resources here; the tenant's LimitRange must fill them in.
+# Use with: kubectl apply --dry-run=server -n team-a -f drills/no-resources-pod.yaml -o json
+apiVersion: v1
+kind: Pod
+metadata:
+  name: defaults-check
+  labels:
+    app: defaults-check
+spec:
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    seccompProfile: {type: RuntimeDefault}
+  containers:
+    - name: check
+      image: probe:1.0.0
+      imagePullPolicy: IfNotPresent
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities: {drop: [ALL]}

@@ -1,0 +1,5 @@
+# MOVE TO: skills/k8s-guardrails/k8s/tenant-base/guardrails.yaml   (criterion 3)
+# TODO: ResourceQuota "compute": hard requests.cpu "1", requests.memory 1Gi, limits.memory 2Gi, pods "10"
+# TODO: LimitRange "defaults", type Container: default cpu 500m / memory 128Mi,
+#       defaultRequest cpu 50m / memory 64Mi, max memory 512Mi
+#       (the drill in the brief asserts the defaults exactly)

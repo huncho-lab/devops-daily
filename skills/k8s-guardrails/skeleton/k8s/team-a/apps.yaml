@@ -1,0 +1,9 @@
+# MOVE TO: skills/k8s-guardrails/k8s/team-a/apps.yaml   (criteria 3, 6)
+# TODO: 3 Deployments web, api, db (1 replica each) + 3 Services (port 8080 -> named port http), all image
+#       probe:1.0.0 (kind load'ed; imagePullPolicy IfNotPresent). Label app=<name> on pods.
+#       env APP_NAME=<name>; POD_NAMESPACE from the downward API (fieldRef metadata.namespace)
+#       pod: serviceAccountName deployer? (think: which SA should a running app use?), automount false,
+#            securityContext runAsNonRoot, runAsUser 10001, seccompProfile RuntimeDefault
+#       container: allowPrivilegeEscalation false, readOnlyRootFilesystem true, capabilities drop ALL,
+#            readiness + liveness on /healthz, resources requests cpu 50m / memory 64Mi, limits memory 128Mi
+#       Must pass Pod Security "restricted" AND make audit.py report 0 findings for team-a.

@@ -1,0 +1,8 @@
+# MOVE TO: skills/k8s-guardrails/k8s/tenant-base/rbac.yaml   (criteria 3, 4)
+# TODO: ServiceAccount "default" AND ServiceAccount "deployer", both automountServiceAccountToken: false
+#       (yes, you may declare the default SA: kubectl apply adopts the one Kubernetes created)
+# TODO: Role "deployer": exactly what the authz table in the brief says "yes" to, nothing more
+#       (deployments in apps: get/list/watch/create/update/patch; pods: get/list/watch; pods/log: get ...)
+#       No secrets, no pods/exec, no rbac, no wildcards.
+# TODO: RoleBinding "deployer" -> Role deployer, subject ServiceAccount deployer
+#       (render with kubectl kustomize and check the subject's namespace in each overlay)

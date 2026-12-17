@@ -1,0 +1,24 @@
+# MOVE TO: .github/workflows/k8s-guardrails.yml (repo root)   (criteria 2-8)
+# TODO name; on: push to task/** with a paths filter (skills/k8s-guardrails/** + this file) + workflow_dispatch
+# TODO permissions: contents: read      concurrency: one group per workflow + ref, cancel-in-progress: true
+# TODO every job: runs-on ubuntu-24.04, timeout-minutes <= 20; every uses: pinned to a 40-char SHA + "# vX.Y.Z"
+# TODO defaults.run.working-directory: skills/k8s-guardrails
+#
+# TODO job lint (C1):
+#   sha256sum -c SHA256SUMS; the 7 given probe tests (python3 -m unittest discover -s app -v);
+#   your audit tests; audit.py on fixtures/cluster.json: print the report, assert exit EXACTLY 2;
+#   shellcheck scripts/*.sh; kubectl kustomize k8s/team-a and k8s/team-b | pinned kubeconform -strict -summary
+#
+# TODO job cluster (C2 + C3, needs lint):
+#   pinned kind + node image; docker build -f app/Dockerfile -t probe:1.0.0 . ; kind load docker-image
+#   kubectl apply -k k8s/team-a and -k k8s/team-b; rollout status; netmatrix.sh --expect -> 8/8
+#   live audit: kubectl get <the kinds in fixtures/README.md> -A -o json | audit.py -  -> exit 0, 2 tenants
+#   authz-matrix.sh team-a deployer -> 10/10
+#   admission: privileged-pod dry-run=server in team-a rejected (message asserted), in a fresh namespace accepted;
+#              no-resources-pod dry-run=server in team-a -> LimitRange defaults asserted;
+#              greedy-deployment in team-b -> 'exceeded quota' event + < 4 ready, then delete it
+#   audit regression drills: relabel team-b enforce=baseline -> exit 2 + psa-not-restricted; delete team-b's
+#              default-deny -> no-default-deny; restore both -> exit 0
+#   if: always(): kubectl get all,netpol,quota,limitrange -A -o wide; events sorted; kind delete cluster
+#
+# TODO $GITHUB_STEP_SUMMARY table: every check with measured vs expected

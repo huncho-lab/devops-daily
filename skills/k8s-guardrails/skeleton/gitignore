@@ -1,0 +1,2 @@
+# MOVE TO: skills/k8s-guardrails/.gitignore
+# TODO: __pycache__/, .pytest_cache/, live*.json, kubeconfig*, *.log

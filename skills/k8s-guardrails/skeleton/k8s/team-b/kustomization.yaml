@@ -1,0 +1,2 @@
+# MOVE TO: skills/k8s-guardrails/k8s/team-b/kustomization.yaml   (criteria 3, 6)
+# TODO: namespace: team-b; resources: namespace.yaml, ../tenant-base, apps.yaml

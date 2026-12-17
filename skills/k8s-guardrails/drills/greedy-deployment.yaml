@@ -1,0 +1,34 @@
+# Given, don't edit. Quota drill: 4 x 400m CPU requests cannot all fit in a tenant's requests.cpu: "1".
+# Use with: kubectl apply -n team-b -f drills/greedy-deployment.yaml   (then look at the ReplicaSet's events)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: greedy
+  labels:
+    app: greedy
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: greedy
+  template:
+    metadata:
+      labels:
+        app: greedy
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: greedy
+          image: probe:1.0.0
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 400m, memory: 64Mi}
+            limits: {memory: 128Mi}

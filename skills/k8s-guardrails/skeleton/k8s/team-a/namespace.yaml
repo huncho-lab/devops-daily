@@ -1,0 +1,5 @@
+# MOVE TO: skills/k8s-guardrails/k8s/team-a/namespace.yaml   (criterion 3)
+# TODO: Namespace team-a with labels:
+#   guardrails.io/tenant: "true"
+#   pod-security.kubernetes.io/enforce: restricted   + enforce-version pinned to your node's minor (e.g. v1.31)
+#   pod-security.kubernetes.io/warn: restricted and audit: restricted

@@ -1,0 +1,3 @@
+# MOVE TO: skills/k8s-guardrails/k8s/team-b/apps.yaml   (criterion 6)
+# TODO: Deployment + Service "intruder" (same pod spec rules as team-a's apps). It is the neighbour that
+#       must NOT reach team-a, and team-a must not reach it.

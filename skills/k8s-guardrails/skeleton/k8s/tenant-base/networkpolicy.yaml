@@ -1,0 +1,5 @@
+# MOVE TO: skills/k8s-guardrails/k8s/tenant-base/networkpolicy.yaml   (criteria 3, 6)
+# TODO: NetworkPolicy "default-deny": podSelector {} , policyTypes [Ingress, Egress], no ingress rules,
+#       ONE egress rule: DNS only (UDP + TCP 53) to pods k8s-app=kube-dns in the namespace whose
+#       kubernetes.io/metadata.name is kube-system.
+#       Without that egress rule every name lookup fails and the matrix shows dns-fail everywhere.
